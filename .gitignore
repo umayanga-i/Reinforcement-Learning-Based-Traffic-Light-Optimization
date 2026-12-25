@@ -7,3 +7,5 @@ __pycache__/
 !/models/.gitkeep
 /results/*/*
 !/results/*/.gitkeep
+/docs/*
+/reference/*
