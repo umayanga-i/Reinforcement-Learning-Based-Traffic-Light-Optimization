@@ -73,7 +73,7 @@ An occupied junction extends all-red; a configured obstruction timeout fails the
 | Model selection | Checkpoint 96 selected by greedy six-scenario validation; final checkpoint 120 retained |
 | CUDA verification | RTX 3050 Laptop GPU; matrix multiplication executed on `GPU:0` |
 | GPU smoke run | Six training episodes, 12 validation runs, 18 optimizer updates; model export completed |
-| Separate full GPU run | Launched for 120 episodes; monitor its local logs and `status.json` |
+| Separate full GPU run | Cancelled; its partial outputs were deleted at the user's request |
 | Held-out research comparison | Full six-scenario × ten-seed evaluation remains pending |
 
 The chart is generated from the published [episode CSV](project_evidence/gallery/data/training-episodes.csv), [loss CSV](project_evidence/gallery/data/training-loss.csv) and [selection report](project_evidence/gallery/data/model-selection.json). Training scenarios vary between episodes; the trajectories are training diagnostics. They do not measure a paired advantage over fixed-time control. [GPU verification record](project_evidence/gallery/data/gpu-verification.json).
@@ -127,7 +127,6 @@ The launcher sets CUDA library/compiler paths, verifies actual GPU computation, 
 Monitor a local run with:
 
 ```bash
-tail -f project_evidence/training_logs/rtx3050-training.log
 cat results/training/my-gpu-run/status.json
 ```
 

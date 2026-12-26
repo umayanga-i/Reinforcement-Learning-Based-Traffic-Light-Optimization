@@ -56,7 +56,7 @@ The figure uses 120 completed CPU training episodes, 60 six-scenario validation 
 | [GPU verification](gallery/data/gpu-verification.json) | RTX 3050 CUDA matrix result and completed short GPU training check |
 | [Validation](gallery/data/validation.json) | 117 passing tests and checked GUI replay/media properties |
 
-The separate full GPU run was launched after the recorded GPU smoke test. It is not substituted into this completed CPU history or the frozen-policy demonstrations. Its live outputs remain local.
+The separate full GPU run was cancelled and its partial outputs were deleted at the user's request. The completed CPU history, frozen-policy demonstrations and completed GPU smoke evidence are retained.
 
 ## Architecture illustrations
 
