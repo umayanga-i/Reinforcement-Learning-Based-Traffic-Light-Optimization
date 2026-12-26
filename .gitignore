@@ -1,11 +1,21 @@
+# Local checkout, tools and Python environments
 /reference/
+/docs/*
 /.claude/
-/.venv/
+/.venv*/
+/venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Generated training, evaluation and submission artifacts
+/project_evidence/
 /models/*
 !/models/.gitkeep
 /results/*/*
 !/results/*/.gitkeep
-/docs/*
-/reference/*
+*.log
+/dqn-models.tar.gz

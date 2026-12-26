@@ -11,6 +11,7 @@ from .config import Settings
 from .episode import run_scenario
 from .metrics import collect
 from .scenario_generator import load_scenario
+from .simulator import SUMO_VERSION
 
 
 def run_baseline(directory: Path, settings: Settings, gui: bool | None, output: Path) -> Path:
@@ -22,7 +23,7 @@ def run_baseline(directory: Path, settings: Settings, gui: bool | None, output: 
     record.update(controller="fixed-time", configuration=asdict(settings),
                   scenario_configuration=metadata["configuration"], step_seconds=1,
                   gui=settings.testing.gui if gui is None else gui, python=platform.python_version(),
-                  traci=version("traci"), required_sumo="1.25.0")
+                  traci=version("traci"), required_sumo=SUMO_VERSION)
     digest = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
     output.mkdir(parents=True, exist_ok=True)
     run_path = output / f"fixed-time-{digest}.json"

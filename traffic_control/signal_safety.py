@@ -78,6 +78,7 @@ class SignalManager:
             raise ValueError("Expected positive integer timings and grant count, with min green <= max green")
         if not math.isfinite(emergency.detection_metres) or emergency.detection_metres <= 0:
             raise ValueError("Expected a finite, positive detection distance")
+        self.before_step = None
         self.connection = connection
         self.plan = SignalPlan.verified(connection)
         self.timing = timing
@@ -257,6 +258,8 @@ class SignalManager:
         self._record_override(normal, target, reason)
         applied = AppliedSignal(self.time_s, policy_action, normal, priority_action, target,
                                 self.green, self.stage, reason)
+        if self.before_step is not None:
+            self.before_step(traffic, applied)
         self.connection.simulationStep()
         self.time_s += 1
         self._verify()

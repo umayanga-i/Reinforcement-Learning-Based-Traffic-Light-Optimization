@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import shutil
 import tempfile
+import time
 
 import numpy as np
 import tensorflow as tf
@@ -18,6 +19,7 @@ from .episode import run_scenario
 from .metrics import collect
 from .scenario_generator import prepare_scenario
 from .seeding import RunSeeds
+from .simulator import SUMO_VERSION
 
 
 def schedule(settings: Settings) -> list[tuple[str, str, int]]:
@@ -60,11 +62,16 @@ def weight_digest(agent: DQN) -> str:
     return digest.hexdigest()
 
 
-def run_cell(agent, settings, root, split, cell, repetition, episode, epsilon):
+def run_cell(agent, settings, root, split, cell, repetition, episode, epsilon, view=None):
+    started = time.monotonic()
     bundle = prepare_scenario(settings.scenario, settings.seeds, split, *cell, repetition, root / "inputs")
     training = split == "training"
+    gui = settings.training.gui if training else settings.testing.gui
+    if training and view is not None:
+        gui = (view.gui if view.gui is not None else gui) and (not view.episodes or episode in view.episodes)
     result = run_scenario(bundle.directory, settings, policy=lambda state: agent.choose_action(state, epsilon),
-                          gui=settings.training.gui if training else settings.testing.gui)
+                          gui=gui, view=view if training else None, episode=episode,
+                          purpose="training" if settings.scenario.emergency_probability == .005 else "smoke-training")
     losses = []
     if training:
         for interval in result.intervals:
@@ -89,10 +96,12 @@ def run_cell(agent, settings, root, split, cell, repetition, episode, epsilon):
     records.mkdir(parents=True, exist_ok=True)
     write_csv(records / "vehicles.csv", vehicles, list(vehicles[0]) if vehicles else ["id"])
     write_json(records / "events.json", result.events)
+    write_csv(records / "episode.csv", [row], list(row))
+    write_json(records / "runtime.json", {"elapsed_wall_s": time.monotonic() - started})
     return row, losses
 
 
-def train_pipeline(settings: Settings, output: Path, resume: bool, device: str) -> None:
+def train_pipeline(settings: Settings, output: Path, resume: bool, device: str, view=None) -> None:
     plan = schedule(settings)
     cfg = settings.training
     seeds = RunSeeds.derive(cfg.training_seed, 0, 0)
@@ -103,7 +112,7 @@ def train_pipeline(settings: Settings, output: Path, resume: bool, device: str) 
     seeds.apply(tensorflow=True)
     config = json.loads(json.dumps(asdict(settings)))
     snapshot = dict(settings=config, device=device, python=platform.python_version(), tensorflow=tf.__version__,
-                    keras=tf.keras.version(), numpy=np.__version__, sumo="1.25.0", seeds=asdict(seeds))
+                    keras=tf.keras.version(), numpy=np.__version__, sumo=SUMO_VERSION, seeds=asdict(seeds))
     if resume:
         if json.loads((output / "configuration.json").read_text()) != snapshot:
             raise ValueError("Resume requires the original configuration, device and software versions")
@@ -116,7 +125,7 @@ def train_pipeline(settings: Settings, output: Path, resume: bool, device: str) 
         import os
         stream.write(str(os.getpid()))
     try:
-        _train(settings, output, plan, seeds)
+        _train(settings, output, plan, seeds, view)
         write_json(output / "status.json", {"status": "complete", "episodes": len(plan)})
     except BaseException as exc:
         write_json(output / "status.json", {"status": "partial", "error": str(exc)})
@@ -125,7 +134,7 @@ def train_pipeline(settings: Settings, output: Path, resume: bool, device: str) 
         lock.unlink()
 
 
-def _train(settings, root, plan, seeds):
+def _train(settings, root, plan, seeds, view):
     cfg = settings.training
     checkpoints = sorted(root.glob("checkpoint-[0-9]*"))
     agent = DQN(settings, seeds)
@@ -150,7 +159,7 @@ def _train(settings, root, plan, seeds):
         episode = index + 1
         demand, distribution, repetition = plan[index]
         row, losses = run_cell(agent, settings, root, "training", (demand, distribution), repetition,
-                               episode, agent.epsilon_for_episode(index))
+                               episode, agent.epsilon_for_episode(index), view)
         batch_rows.append(row)
         batch_losses.extend(losses)
         logging.info("Episode %d/%d %s %s, reward %.3f, updates %d",
@@ -171,10 +180,14 @@ def _train(settings, root, plan, seeds):
             agent.replay.save(stage / "replay.npz")
             write_json(stage / "history.json", history)
             stage.rename(checkpoint)
+        logging.info("Published %s, validation score %.6f", checkpoint.name, score)
         rows.extend(batch_rows)
         loss_rows.extend(batch_losses)
         scores.append((score, checkpoint.name))
         batch_rows, batch_losses = [], []
+        if episode < len(plan) and (root / "stop-after-checkpoint").exists():
+            (root / "stop-after-checkpoint").unlink()
+            raise SystemExit("Stopped at published checkpoint")
     best_score, best = max(scores, key=lambda pair: pair[0])
     for name, source in (("best", best), ("final", scores[-1][1])):
         if not (root / name).exists():

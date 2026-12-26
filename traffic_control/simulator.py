@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 import shutil
+import sysconfig
 from uuid import uuid4
 
 from traci.connection import Connection
@@ -13,6 +14,7 @@ from traci.connection import Connection
 from .config import ROOT, Emergency, Signal, Smoke
 from .seeding import RunSeeds
 
+SUMO_VERSION = "1.28.0"
 NETWORK_SHA256 = "5bea84bff0fc693bce6de329d42b5778100464ca5a9a85a847015a21243a75f4"
 
 
@@ -20,9 +22,10 @@ def find_sumo(gui: bool) -> Path:
     name = "sumo-gui" if gui else "sumo"
     home = os.environ.get("SUMO_HOME")
     binary = shutil.which(name, path=str(Path(home) / "bin")) if home else None
-    binary = binary or shutil.which(name)
+    # Direct invocations of a venv's Python do not put its scripts on PATH.
+    binary = binary or shutil.which(name, path=sysconfig.get_path("scripts")) or shutil.which(name)
     if not binary:
-        raise FileNotFoundError(f"Install SUMO 1.25.0 and set SUMO_HOME or put {name} on PATH")
+        raise FileNotFoundError(f"Install SUMO {SUMO_VERSION} and set SUMO_HOME or put {name} on PATH")
     return Path(binary).resolve()
 
 
@@ -51,14 +54,14 @@ def sumo_session(gui: bool, seed: int, route_file: Path | None = None) -> Iterat
     if route_file is not None:
         command.extend(("--route-files", str(route_file.resolve())))
     if gui:
-        command.append("--start")
+        command.extend(("--start", "--quit-on-end", "--window-size", "1280,800"))
     label = uuid4().hex
     traci.start(command, label=label, doSwitch=False, numRetries=3)
     connection = traci.getConnection(label)
     try:
         version = connection.getVersion()
-        if version[1] != "SUMO 1.25.0":
-            raise ValueError(f"Expected SUMO 1.25.0, received {version}")
+        if version[1] != f"SUMO {SUMO_VERSION}":
+            raise ValueError(f"Expected SUMO {SUMO_VERSION}, received {version[1]} from {executable}")
         yield connection
     finally:
         connection.close()

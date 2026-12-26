@@ -54,7 +54,7 @@ class OpenDecision:
 
 def run_scenario(
     directory: Path, settings: Settings, *, policy: Callable[[StateVector], int] | None = None,
-    gui: bool | None = None,
+    gui: bool | None = None, view=None, episode: int = 0, purpose: str = "demonstration",
 ) -> EpisodeResult:
     """Run fixed-time by default, or a supplied DQN policy, against the same saved inputs."""
     artifact = load_scenario(directory)
@@ -68,6 +68,12 @@ def run_scenario(
     with sumo_session(settings.testing.gui if gui is None else gui, metadata["sumo_seed"],
                       artifact.route_file) as connection:
         manager = SignalManager(connection, settings.signal, settings.emergency)
+        if view is not None and gui:
+            from .evidence import observe_view
+            controller = "fixed-time" if policy is None else ("training-dqn" if episode else "greedy-dqn")
+            with observe_view(manager, view, metadata, controller, episode, purpose) as observe:
+                manager.before_step = observe
+                return _run_episode(manager, settings, horizon_s, policy)
         return _run_episode(manager, settings, horizon_s, policy)
 
 

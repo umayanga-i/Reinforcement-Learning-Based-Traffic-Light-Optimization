@@ -49,33 +49,36 @@ After minimum green, ordinary decisions are at least 10 s apart. A replay sample
 
 ## Install
 
-Use 64-bit Python 3.12 and Eclipse SUMO **1.25.0**. Install the SUMO binary separately and put its bin directory on PATH or set SUMO_HOME to its installation directory. The launcher checks SUMO_HOME/bin first, then PATH. It recognizes SUMO data under the binary's installation prefix or share/sumo. Python clients come from requirements.txt. [SUMO downloads](https://sumo.dlr.de/docs/Downloads.php)
+Use **64-bit Python 3.11** in a fresh virtual environment. The pinned [requirements](requirements.txt) install **Eclipse SUMO 1.28.0**, its data, TraCI and sumolib alongside TensorFlow 2.16.1 and Keras 3.3.3. If an older environment already occupies `.venv`, use a new name such as `.venv311` throughout these commands.
 
-Linux, from the project directory:
+On Linux, run from the project directory.
 
 ```sh
-export SUMO_HOME=/usr/share/sumo  # adjust to the directory containing data/
-export PATH="$SUMO_HOME/bin:$PATH"
-python3.12 -m venv .venv
+python3.11 -m venv .venv
 . .venv/bin/activate
+unset SUMO_HOME
 python -m pip install -r requirements.txt
 ```
 
-Windows PowerShell, from the project directory:
+On Windows, run in PowerShell from the project directory.
 
 ```powershell
-$env:SUMO_HOME = "C:\Program Files (x86)\Eclipse\Sumo"  # adjust to the installation
-$env:Path = "$env:SUMO_HOME\bin;$env:Path"
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py validate
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+Remove-Item Env:SUMO_HOME -ErrorAction SilentlyContinue
+python -m pip install -r requirements.txt
 ```
 
-Use the virtual environment's Python for each command. Linux x64 CPU was exercised. Windows x64 CPU setup is provided for verification. For optional NVIDIA acceleration on Linux or WSL2 with a compatible driver, install the matching extra with `python -m pip install "tensorflow[and-cuda]==2.16.1"`. Check device visibility with `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. Install SUMO inside WSL when running the project there. Native Windows users may need the Visual C++ Redistributable. [TensorFlow installation and platform requirements](https://www.tensorflow.org/install/pip)
+Keep the environment active for the commands below. Clearing `SUMO_HOME` in this shell prevents a previous system installation from overriding the packaged simulator. For a separate installation, set `SUMO_HOME` to the matching 1.28.0 directory containing `bin/` and `data/`. The launcher checks `SUMO_HOME/bin`, the Python environment’s scripts directory, then `PATH`. It verifies the server version over TraCI.
+
+For optional NVIDIA acceleration on Linux or WSL2 with a compatible driver, install the matching extra with `python -m pip install "tensorflow[and-cuda]==2.16.1"`. Check device visibility with `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. Install SUMO inside WSL when running the project there. Native Windows users may need the Visual C++ Redistributable. [TensorFlow installation and platform requirements](https://www.tensorflow.org/install/pip)
 
 ## Run
 
 ```sh
+python --version
+sumo --version
+python -m pip check
 python main.py validate
 python main.py smoke
 python -m pytest -q tests
@@ -83,6 +86,12 @@ python main.py --help
 ```
 
 The smoke command opens a localhost TraCI connection and verifies the original network, static program, 20 controlled links and conflict matrix. It uses the shared signal manager for 70 one-second steps on the supplied route snapshot. The repeated action 0 request exercises a maximum-green rollover under the default settings. Set gui in smoke.ini to true for interactive inspection.
+
+## Train on Google Colab
+
+Open [train_colab.ipynb](train_colab.ipynb) in a CPU runtime, set `revision` to the Git branch or commit containing these changes, and run the cells in order. The notebook mounts Drive, creates a Python 3.11.18 environment, installs the same requirements, then validates the configuration and runs a headless smoke test.
+
+The training cell runs the 120-episode profile and saves checkpoints in `MyDrive/traffic-training/py311-sumo128/full-dqn`. After completion, the export cell bundles `best/`, `final/` and `selection.json` into `dqn-models.tar.gz` next to the run folder. To resume, use the same commit and exact software versions, including the Python patch version. Start a fresh run for checkpoints created under a different runtime.
 
 ## Train the DQN
 
@@ -205,3 +214,7 @@ python main.py visualize --analysis results/summaries/phase10 --training results
 ## Known limitations
 
 This is a simulation of one junction with passenger dynamics and perfect TraCI visibility. It assumes one-second steps and observes only inbound stops. Downstream delay, sensor error and real-road safety are outside the model. A grant cannot guarantee passage. Short horizons censor trips, and rare emergency counts can leave estimates undefined. The smoke profile deliberately increases emergency frequency and uses tiny networks. Its one pair per cell cannot establish convergence or comparative performance. The proposed research settings still require calibration and a recorded freeze. Windows, GUI and GPU runs remain unverified. Generated artifacts are local and excluded from Git.
+
+## Final university submission
+
+Git excludes generated output under `project_evidence/`, including the local `RUNBOOK.md` and `EVIDENCE_INDEX.md` when present. Follow the [execution guide](docs/EXECUTION_GUIDE.md) for training, evaluation and plot commands from a fresh checkout.

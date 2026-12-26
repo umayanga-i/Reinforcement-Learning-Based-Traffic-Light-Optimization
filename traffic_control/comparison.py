@@ -14,6 +14,7 @@ from .dqn import DQN
 from .episode import run_scenario
 from .metrics import collect
 from .scenario_generator import ScenarioArtifact, load_scenario, prepare_scenario
+from .simulator import SUMO_VERSION
 from .training import weight_digest, write_csv, write_json
 
 
@@ -111,7 +112,7 @@ def _evaluate(settings: Settings, model: Path, output: Path, count: int, scenari
                   scenario=str(scenario.resolve()) if scenario else None,
                   weights_sha256=weights, model_metadata=json.loads((model / "metadata.json").read_text()),
                   sumo_config_sha256=_digest(ROOT / "intersection/sumo_config.sumocfg"),
-                  python=platform.python_version(), sumo="1.25.0",
+                  python=platform.python_version(), sumo=SUMO_VERSION,
                   versions={name: version(name) for name in ("numpy", "traci", "tensorflow", "keras")})
     snapshot = output / "configuration.json"
     _pin(snapshot, config)

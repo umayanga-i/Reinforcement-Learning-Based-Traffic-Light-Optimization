@@ -121,5 +121,18 @@ def visualize(analysis: Path, training: Path, output: Path, pdf: bool = False) -
         ax.legend()
         ax.grid(axis="y", alpha=.2)
         save(fig, name, title, "One observation per training episode")
+    if "epsilon" in rows[0]:
+        fig, ax = plt.subplots(figsize=(8, 4.4))
+        ax.plot([int(r["episode"]) for r in rows], [float(r["epsilon"]) for r in rows])
+        ax.set(xlabel="Training episode", ylabel="Random request probability")
+        save(fig, "training_epsilon", "Exploration schedule", "Configured probability at eligible policy decisions")
+    loss_file = training.with_name("loss.csv")
+    if loss_file.is_file():
+        files.append(loss_file)
+        updates = read_csv(loss_file)
+        fig, ax = plt.subplots(figsize=(8, 4.4))
+        ax.plot([int(r["update"]) for r in updates], [float(r["batch_mse"]) for r in updates])
+        ax.set(xlabel="Replay update", ylabel="Minibatch mean squared error")
+        save(fig, "training_loss", "Replay training loss", "One observation per optimizer update after warmup")
     (output / "figures.json").write_text(json.dumps(dict(dataset=label, dpi=320, pdf=pdf, figures=names,
         inputs={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}), indent=2))

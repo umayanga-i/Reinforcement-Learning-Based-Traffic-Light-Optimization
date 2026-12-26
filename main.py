@@ -26,6 +26,14 @@ def main() -> int:
     fixed.add_argument("--gui", action=argparse.BooleanOptionalAction, default=None)
     train = commands.add_parser("train", help="train and validate the emergency-aware DQN")
     train.add_argument("--output", type=Path, required=True)
+    from traffic_control.evidence import ViewOptions, add_options
+    train.add_argument("--gui", action=argparse.BooleanOptionalAction, default=None)
+    add_options(train)
+    demo = commands.add_parser("demo", help="record a saved scenario in SUMO GUI")
+    demo.add_argument("--scenario", type=Path, required=True)
+    demo.add_argument("--model", type=Path, help="greedy DQN bundle, omit for fixed-time")
+    demo.set_defaults(gui=True)
+    add_options(demo)
     train.add_argument("--resume", action="store_true")
     train.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
     test = commands.add_parser("test", help="run frozen greedy inference on one saved scenario")
@@ -67,9 +75,17 @@ def main() -> int:
             output = args.output or ROOT / "results/raw/test" / args.scenario.resolve().name
             path = evaluate(settings, args.model, output.resolve(), getattr(args, "runs", None), scenario)
             logging.info("Completed evaluation: %s", path)
+        elif args.command == "demo":
+            from traffic_control.episode import run_scenario
+            policy = None
+            if args.model:
+                from traffic_control.dqn import DQN
+                agent = DQN.load(args.model, settings)
+                policy = lambda state: agent.choose_action(state, 0)
+            run_scenario(args.scenario, settings, gui=True, policy=policy, view=ViewOptions.from_args(args))
         elif args.command == "train":
             from traffic_control.training import train_pipeline
-            train_pipeline(settings, args.output.resolve(), args.resume, args.device)
+            train_pipeline(settings, args.output.resolve(), args.resume, args.device, ViewOptions.from_args(args))
         elif args.command == "fixed-time":
             from traffic_control.baseline_run import run_baseline
             path = run_baseline(args.scenario, settings, args.gui, args.output)

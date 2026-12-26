@@ -1,12 +1,13 @@
 import random
 import shutil
+import sysconfig
 
 import numpy as np
 import pytest
 
 from traffic_control.config import ROOT, load_settings
 from traffic_control.seeding import RunSeeds
-from traffic_control.simulator import find_sumo
+from traffic_control.simulator import SUMO_VERSION, find_sumo
 
 
 def test_defaults_outside_repository(monkeypatch, tmp_path):
@@ -65,8 +66,17 @@ def test_repeatable_seeds():
     assert seeds.sumo != RunSeeds.derive(456, 1, 3).sumo
 
 
+def test_sumo_requirements_match_server():
+    pins = (ROOT / "requirements.txt").read_text().splitlines()
+    for package in ("eclipse-sumo", "sumo-data", "traci", "sumolib"):
+        assert f"{package}=={SUMO_VERSION}" in pins
+
+
 def test_sumo_discovery(tmp_path, monkeypatch):
     import os
+    scripts = tmp_path / "venv" / "bin"
+    scripts.mkdir(parents=True)
+    monkeypatch.setattr(sysconfig, "get_path", lambda name: str(scripts))
     binary = tmp_path / "bin" / ("sumo.exe" if os.name == "nt" else "sumo")
     binary.parent.mkdir()
     binary.touch()
@@ -76,6 +86,11 @@ def test_sumo_discovery(tmp_path, monkeypatch):
     assert find_sumo(False) == binary
     monkeypatch.delenv("SUMO_HOME")
     monkeypatch.setenv("PATH", str(binary.parent))
+    assert find_sumo(False) == binary
+    packaged = scripts / binary.name
+    shutil.copy(binary, packaged)
+    assert find_sumo(False) == packaged
+    monkeypatch.setenv("SUMO_HOME", str(tmp_path))
     assert find_sumo(False) == binary
     with pytest.raises(FileNotFoundError):
         find_sumo(True)
