@@ -24,7 +24,7 @@ These frozen-DQN snapshots illustrate the scenario layouts and queues. They are 
 | **High demand** — 72 scheduled vehicles, seed 100002 | **High demand** — 72 scheduled vehicles, seed 100005 |
 | ![High symmetric](gallery/screenshots/high-symmetric.png) | ![High asymmetric](gallery/screenshots/high-asymmetric.png) |
 
-Every scenario has a [fixed-time and frozen-DQN video pair](../README.md#simulation-videos). Both sides use identical route bytes and SUMO seeds. They use shared emergency arbitration, so a fixed-time clip can also show emergency preemption.
+Every scenario has a [fixed-time and frozen-DQN video pair](../README.md#simulation-videos). The main README also shows two looping GIF previews of the high-asymmetric recordings, at 640 px wide and 8 fps with the same 25 s duration and 4× playback speed. Their JSON sidecars record the source MP4 hash and FFmpeg conversion command. Both sides use identical route bytes and SUMO seeds. They use shared emergency arbitration, so a fixed-time clip can also show emergency preemption.
 
 ## Follow one emergency
 

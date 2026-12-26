@@ -23,12 +23,12 @@ Only `SignalManager` writes traffic-light states. Controllers submit requests; e
 
 ## Simulation videos
 
-Click a preview to open its MP4 file. If GitHub shows a file page, use **View raw** or **Download raw file** to play it locally. These are silent H.264 videos at 1920 × 1080; each 25 s clip shows 100 simulation seconds at **4× playback speed**.
+The two previews below **play automatically and loop inside this README**. They are compact GIF versions of the recorded simulations. Click a preview or its **Full video** link for the original silent, 1920 × 1080 MP4. Each 25 s clip shows 100 simulation seconds at **4× playback speed**. If GitHub opens a file page, select **View raw** or **Download raw file**.
 
 | Fixed-time with emergency priority | Frozen DQN with emergency priority |
 |---|---|
-| [![Fixed-time high asymmetric traffic](project_evidence/gallery/screenshots/fixed-time-high-asymmetric.png)](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [![DQN high asymmetric traffic](project_evidence/gallery/screenshots/high-asymmetric.png)](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
-| [Watch fixed-time](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [Watch frozen DQN](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
+| [![Animated fixed-time simulation, high asymmetric traffic](project_evidence/gallery/previews/fixed-time-high-asymmetric.gif)](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [![Animated frozen-DQN simulation, high asymmetric traffic](project_evidence/gallery/previews/greedy-dqn-high-asymmetric.gif)](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
+| [Full video: fixed-time](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [Full video: frozen DQN](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
 
 All six scenarios are available for both controllers:
 
@@ -193,7 +193,7 @@ Run the verification suite with `env -u SUMO_HOME CUDA_VISIBLE_DEVICES='' .venv/
 
 ## GitHub contents
 
-The repository includes source code, configuration, documentation and the compact [curated evidence gallery](project_evidence/README.md). Virtual environments, caches, downloaded CUDA wheels, raw capture batches, logs, models and run/replay outputs are ignored. Videos are linked as MP4 files with image previews; no external hosting or generated HTML player is required.
+The repository includes source code, configuration, documentation and the compact [curated evidence gallery](project_evidence/README.md). Virtual environments, caches, downloaded CUDA wheels, raw capture batches, logs, models and run/replay outputs are ignored. Two animated GIF previews play inside the README and link to the original MP4 files; no external hosting or generated HTML player is required.
 
 Before committing, run `python3 scripts/check_repository.py` to check local Markdown links, gallery hashes, accidental generated files and upload size. See [GitHub's file-size guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) for repository and release limits.
 

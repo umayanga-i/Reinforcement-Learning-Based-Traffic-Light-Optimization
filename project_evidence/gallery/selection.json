@@ -336,6 +336,20 @@
       "sha256": "ff6f57f1c672ad12e2806d867cb01cb85eed67f1134517dee33769dd6ad14a9f",
       "bytes": 1007,
       "caption": "117 passing tests, pinned environment and matched GUI replay evidence."
+    },
+    {
+      "file": "previews/fixed-time-high-asymmetric.gif",
+      "source_file": "project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4",
+      "sha256": "dd1af5f7712474c0533b9efffa6a1363f96fe028f52b7ea84b0571a710dd49f4",
+      "bytes": 330564,
+      "caption": "fixed-time, high-asymmetric, seed 100005; looping 25 s README preview derived from the reviewed MP4, 640 px wide at 8 fps; same 4x playback speed."
+    },
+    {
+      "file": "previews/greedy-dqn-high-asymmetric.gif",
+      "source_file": "project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4",
+      "sha256": "edf8740fffe5b1a5b0c03e2dc0a0dc46329fc146e493814eb34ceab2cb913b2c",
+      "bytes": 339027,
+      "caption": "greedy-dqn, high-asymmetric, seed 100005; looping 25 s README preview derived from the reviewed MP4, 640 px wide at 8 fps; same 4x playback speed."
     }
   ]
 }

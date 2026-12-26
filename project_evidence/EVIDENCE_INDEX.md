@@ -54,3 +54,5 @@ The demonstrations use a separate 240 s profile with emergency probability 0.12.
 | [data/training-loss.csv](gallery/data/training-loss.csv) | Published measurement/provenance source. |
 | [figures/training-history.png](gallery/figures/training-history.png) | Completed CPU training and validation history generated from the published CSVs. |
 | [data/validation.json](gallery/data/validation.json) | 117 passing tests, pinned environment and matched GUI replay evidence. |
+| [previews/fixed-time-high-asymmetric.gif](gallery/previews/fixed-time-high-asymmetric.gif) | fixed-time, high-asymmetric, seed 100005; looping 25 s README preview derived from the reviewed MP4, 640 px wide at 8 fps; same 4x playback speed. |
+| [previews/greedy-dqn-high-asymmetric.gif](gallery/previews/greedy-dqn-high-asymmetric.gif) | greedy-dqn, high-asymmetric, seed 100005; looping 25 s README preview derived from the reviewed MP4, 640 px wide at 8 fps; same 4x playback speed. |
