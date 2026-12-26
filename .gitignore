@@ -1,6 +1,5 @@
 # Local checkout, tools and Python environments
 /reference/
-/docs/*
 /.claude/
 /.venv*/
 /venv/
@@ -12,10 +11,28 @@ __pycache__/
 htmlcov/
 
 # Generated training, evaluation and submission artifacts
-/project_evidence/
+/project_evidence/*
+!/project_evidence/README.md
+!/project_evidence/CLEAR_VIEWS.md
+!/project_evidence/EVIDENCE_INDEX.md
+!/project_evidence/gallery/
 /models/*
 !/models/.gitkeep
 /results/*/*
 !/results/*/.gitkeep
 *.log
 /dqn-models.tar.gz
+
+# Download caches and local binary artifacts
+.cache/
+.uv-cache/
+.ruff_cache/
+*.whl
+*.partial
+*.part
+*.tmp
+*.keras
+*.h5
+*.npz
+/build/
+/dist/

@@ -2,7 +2,9 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -21,6 +23,8 @@ class ViewOptions:
     triggers: frozenset[str]
     episodes: frozenset[int]
     gui: bool | None
+    half_extent_metres: float = 30.0
+    window_screenshots: bool = False
 
     @classmethod
     def from_args(cls, args):
@@ -30,8 +34,11 @@ class ViewOptions:
         episodes = frozenset(int(s) for s in args.gui_episodes.split(",") if s)
         if any(n < 1 for n in episodes):
             raise ValueError("GUI episodes start at one")
+        if not math.isfinite(args.view_half_extent_metres) or args.view_half_extent_metres <= 0:
+            raise ValueError("View half extent must be finite and positive, in metres")
         return cls(args.evidence.resolve() if args.evidence else None, *values,
-                   frozenset(args.triggers.split(",")), episodes, args.gui)
+                   frozenset(args.triggers.split(",")), episodes, args.gui, args.view_half_extent_metres,
+                   args.window_screenshots)
 
 
 def add_options(parser):
@@ -42,13 +49,37 @@ def add_options(parser):
     parser.add_argument("--clip-frames", type=int, default=80, help="one frame per simulated second, 4 fps")
     parser.add_argument("--triggers", default="intersection,movement,queue,approach,detected,yellow,all_red,grant,entered_junction,cleared,resumed,multiple")
     parser.add_argument("--gui-episodes", default="", help="comma-separated training episodes, empty for all")
+    parser.add_argument("--view-half-extent-metres", type=float, default=30.0,
+                        help="junction camera half-height in metres (default: 30)")
+    parser.add_argument("--window-screenshots", action="store_true",
+                        help="also capture this SUMO window with its toolbar (Linux X11; ImageMagick)")
+
+
+def find_sumo_window(connection) -> str:
+    """Find only the window belonging to this TraCI-owned SUMO process."""
+    process_id = connection._process.pid
+    remote_port = connection._socket.getpeername()[1]
+    tree = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True)
+    for window in re.findall(r'^\s*(0x[0-9a-f]+)\s+"[^"\n]*SUMO[^"\n]*"', tree, re.MULTILINE):
+        value = subprocess.check_output(
+            ["xprop", "-id", window, "_NET_WM_PID", "WM_COMMAND", "WM_CLASS"], text=True)
+        # FOX windows may omit _NET_WM_PID; their command still identifies this
+        # connection by its unique TraCI port. Never fall back to the desktop.
+        if (f"_NET_WM_PID(CARDINAL) = {process_id}\n" in value or
+                (f'"--remote-port", "{remote_port}"' in value and
+                 '"SUMO GUI", "sumo-gui"' in value)):
+            return window
+    raise RuntimeError("Cannot identify the SUMO process window for capture")
 
 
 @contextmanager
 def observe_view(manager, options, metadata, controller, episode, purpose):
     gui = manager.connection.gui
     view = gui.getIDList()[0]
-    gui.setBoundary(view, -180, -180, 180, 180)
+    gui.setSchema(view, "real world")
+    extent = options.half_extent_metres
+    gui.setBoundary(view, -extent, -extent, extent, extent)
+    window = find_sumo_window(manager.connection) if options.window_screenshots and options.root else None
     types = manager.connection.vehicletype
     types.setColor(NORMAL_TYPE, (59, 163, 207, 255))
     types.setColor(EMERGENCY_TYPE, (255, 51, 102, 255))
@@ -64,6 +95,7 @@ def observe_view(manager, options, metadata, controller, episode, purpose):
     count = 0
     clip_start = None
     records = []
+    pending_window = None
     root = options.root
     panel = {"training-dqn": "05_dqn_training", "fixed-time": "06_fixed_time_controller",
              "greedy-dqn": "07_trained_dqn_controller"}[controller]
@@ -71,8 +103,19 @@ def observe_view(manager, options, metadata, controller, episode, purpose):
     had_priority = False
     with tempfile.TemporaryDirectory() as tmp:
         frames = Path(tmp)
+        def capture_window():
+            nonlocal pending_window
+            if pending_window is not None:
+                path, t, label, events = pending_window
+                subprocess.run(["import", "-window", window, str(path)], check=True)
+                records.append((path, t, label, events, None))
+                pending_window = None
+
         def capture(traffic, signal):
-            nonlocal cursor, count, clip_start, had_priority
+            nonlocal cursor, count, clip_start, had_priority, pending_window
+            # SUMO repaints during simulationStep. Capture the previous tick's
+            # window only after that repaint, matching its deferred viewport PNG.
+            capture_window()
             if options.delay_ms:
                 time.sleep(options.delay_ms / 1000)
             if root is None:
@@ -120,6 +163,9 @@ def observe_view(manager, options, metadata, controller, episode, purpose):
                 path = root / "screenshots" / category / f"{prefix}-{t:05d}s-{label}.png"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 records.append((path, t, label, events, frame))
+                if window:
+                    window_path = path.with_name(path.stem + "-window.png")
+                    pending_window = (window_path, t, label + " (SUMO window)", events)
                 seen.update(fresh)
                 count += 1
                 frame = path if frame is None else frame
@@ -128,10 +174,13 @@ def observe_view(manager, options, metadata, controller, episode, purpose):
         yield capture
         if root is None:
             return
+        capture_window()
         def publish(path, t, label, events):
             data = dict(file=str(path.relative_to(root)), purpose=purpose, controller=controller,
                         scenario=cell, seed=seed, episode=episode, time_s=t, description=label,
-                        events=events, route_sha256=metadata["route_sha256"])
+                        events=events, route_sha256=metadata["route_sha256"],
+                        view_half_extent_metres=extent, scheme="real world",
+                        sumo=manager.connection.getVersion()[1])
             path.with_suffix(".json").write_text(json.dumps(data, indent=2) + "\n")
         for path, t, label, events, frame in records:
             if frame:

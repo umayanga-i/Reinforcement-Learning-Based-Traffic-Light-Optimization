@@ -1,0 +1,142 @@
+{
+  "purpose": "visual demonstration; excluded from research comparisons",
+  "settings": {
+    "training": {
+      "episodes": 120,
+      "hidden_widths": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "learning_rate": 0.001,
+      "discount_per_second": 0.98,
+      "batch_size": 100,
+      "replay_capacity": 50000,
+      "warmup": 600,
+      "target_sync_updates": 100,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.01,
+      "gui": false,
+      "decision_seconds": 10,
+      "sampling": "shuffled",
+      "updates_per_episode": 32,
+      "validation_interval": 12,
+      "training_seed": 42
+    },
+    "testing": {
+      "gui": false,
+      "seeds_per_scenario": 10
+    },
+    "scenario": {
+      "demand_seconds": 90,
+      "clearance_seconds": 150,
+      "emergency_probability": 0.12,
+      "low": 36,
+      "moderate": 54,
+      "high": 72,
+      "arrival_distribution": "weibull",
+      "weibull_shape": 2.0,
+      "departure_speed_mps": 10.0,
+      "symmetric": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "asymmetric": [
+        0.4,
+        0.1,
+        0.4,
+        0.1
+      ],
+      "movement_probabilities": [
+        0.125,
+        0.75,
+        0.125
+      ],
+      "destination_weights_n": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "destination_weights_e": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "destination_weights_s": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "destination_weights_w": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    "signal": {
+      "min_green_seconds": 10,
+      "max_green_seconds": 60,
+      "yellow_seconds": 4,
+      "all_red_seconds": 2,
+      "clearance_timeout_seconds": 120
+    },
+    "emergency": {
+      "detection_metres": 150.0,
+      "max_hold_seconds": 45,
+      "cooldown_seconds": 10,
+      "max_consecutive_grants": 2,
+      "max_red_seconds": 180
+    },
+    "reward": {
+      "normal_wait": 1.0,
+      "emergency_wait": 5.0,
+      "queue": 1.0,
+      "wait_scale_vehicle_seconds": 10.0,
+      "queue_scale_vehicle_seconds": 100.0
+    },
+    "seeds": {
+      "training": 123,
+      "training_count": 60000,
+      "validation": 100000,
+      "validation_count": 60000,
+      "testing": 200000,
+      "testing_count": 60000
+    },
+    "smoke": {
+      "steps": 70,
+      "gui": false,
+      "seed": 42
+    },
+    "observation": {
+      "queue_scale_vehicles": 30.0,
+      "emergency_count_scale": 4.0,
+      "emergency_wait_scale_seconds": 60.0,
+      "emergency_range_metres": 750.0
+    },
+    "fixed_time": {
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "green_seconds": [
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  "model": "models/submission/best",
+  "model_sha256": "6ede7e12064815932d1dcf73f353f53f406ea141c133d42b842d06166bbf150c",
+  "view_half_extent_metres": 30.0
+}

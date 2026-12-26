@@ -107,8 +107,13 @@ def train_pipeline(settings: Settings, output: Path, resume: bool, device: str, 
     seeds = RunSeeds.derive(cfg.training_seed, 0, 0)
     if device == "cpu":
         tf.config.set_visible_devices([], "GPU")
-    elif not tf.config.list_physical_devices("GPU"):
-        raise ValueError("Requested GPU is unavailable")
+    else:
+        gpus = tf.config.list_physical_devices("GPU")
+        if not gpus:
+            raise ValueError("Requested GPU is unavailable")
+        for gpu in gpus:
+            tf.config.experimental.set_memory_growth(gpu, True)
+        logging.info("Training device: %s", gpus)
     seeds.apply(tensorflow=True)
     config = json.loads(json.dumps(asdict(settings)))
     snapshot = dict(settings=config, device=device, python=platform.python_version(), tensorflow=tf.__version__,
@@ -154,10 +159,13 @@ def _train(settings, root, plan, seeds, view):
         agent.exploration.bit_generator.state = history["exploration_rng"]
         agent.replay.rng.bit_generator.state = history["replay_rng"]
     write_json(root / "status.json", {"status": "running", "resumed_after": start})
+    logging.info("Training ready: %d/%d episodes committed, output %s", start, len(plan), root)
     batch_rows, batch_losses = [], []
     for index in range(start, len(plan)):
         episode = index + 1
         demand, distribution, repetition = plan[index]
+        logging.info("Starting episode %d/%d %s %s, epsilon %.4f",
+                     episode, len(plan), demand, distribution, agent.epsilon_for_episode(index))
         row, losses = run_cell(agent, settings, root, "training", (demand, distribution), repetition,
                                episode, agent.epsilon_for_episode(index), view)
         batch_rows.append(row)
@@ -166,8 +174,11 @@ def _train(settings, root, plan, seeds, view):
                      episode, len(plan), demand, distribution, row["reward"], agent.updates)
         if episode % cfg.validation_interval and episode != len(plan):
             continue
-        validation = [run_cell(agent, settings, root, "validation", cell, 0, episode, 0)[0]
-                      for cell in SCENARIO_CELLS]
+        validation = []
+        for validation_index, cell in enumerate(SCENARIO_CELLS, start=1):
+            logging.info("Episode %d/%d validation %d/%d: %s %s",
+                         episode, len(plan), validation_index, len(SCENARIO_CELLS), *cell)
+            validation.append(run_cell(agent, settings, root, "validation", cell, 0, episode, 0)[0])
         score = float(np.mean([r["reward"] / r["horizon_s"] for r in validation]))
         batch_rows.extend(validation)
         history = dict(completed=episode, score=score, episodes=batch_rows, losses=batch_losses,

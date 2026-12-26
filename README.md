@@ -1,220 +1,204 @@
-# Emergency-aware DQN traffic light optimization
+# Emergency-Aware Traffic-Light Optimization
 
-This project studies whether an adaptive signal can reduce normal waiting time, intersection queues and emergency delays at one simulated four-way junction. Both controllers receive the same emergency service and safety rules. **Linux CPU smoke validation has passed. Full training, held-out research evaluation and performance conclusions remain open.**
+A TensorFlow deep Q-network (DQN) controls one four-way SUMO intersection, with route-aware emergency priority and a shared signal safety manager. A fixed-time controller provides the comparison baseline. Both controllers use the same generated traffic, measurements and clearance rules.
 
-Start with the [execution guide](docs/EXECUTION_GUIDE.md) for a bounded end-to-end run. See the [experiment protocol](docs/EXPERIMENT_PROTOCOL.md), [validation report](docs/VALIDATION_REPORT.md), [requirements checklist](docs/FINAL_REQUIREMENTS_CHECKLIST.md) and [progress ledger](PROGRESS.md).
+![SUMO junction with normal and emergency vehicles](project_evidence/gallery/screenshots/high-symmetric.png)
 
-## From the original controller to the current system
+**Blue vehicles are normal traffic; pink vehicles are emergencies.** The screenshots are actual SUMO captures in the **real world** view. The gallery demonstrates system behavior; it does not establish that DQN outperforms fixed-time control.
 
-The reference project generated a shared route file and used separate training and test loops, 80 occupancy inputs, five 400-unit ReLU layers, four linear outputs and FIFO replay. It used the online network for bootstrapping and rewarded decreases in the current inbound wait sum. The extension keeps the geometry, movement mapping and dense DQN. It adds immutable scenario bundles, emergency observations, incremental wait accounting, a target network, a common SUMO runner, a fixed schedule, paired evaluation and offline analysis. See the [original architecture and asset audit](docs/REPOSITORY_ANALYSIS.md).
+[Watch the videos](#simulation-videos) · [Browse the evidence](project_evidence/README.md) · [Run the project](#quick-start) · [Read the architecture](docs/ARCHITECTURE.md)
 
-Both controllers request a group. Only `SignalManager` commands the signal. Group 0 serves N/S through and right, 1 N/S left, 2 E/W through and right, and 3 E/W left. Startup checks the pinned network, TL program 0, eight phase strings, timings, 20 controlled links, lane lengths and junction conflict masks. No two groups can be combined.
+## What is implemented
 
-### Signal safety and emergency preemption
+- A 153-feature emergency-aware state and four discrete signal requests.
+- A neural DQN with a target network, replay memory, epsilon-greedy exploration and versioned model bundles.
+- Route-aware emergency arbitration, bounded priority, yellow/all-red clearance and ordinary-service reservations.
+- Deterministic traffic across six demand/distribution scenarios with separate training, validation and testing seeds.
+- Shared fixed-time and DQN simulation, per-class vehicle measurements, paired evaluation and CSV-based analysis.
+- CPU, NVIDIA GPU and Colab training workflows, with checkpoints and automatic final model export.
 
-The manager samples TraCI once per simulated second. Green lasts 10–60 s, including priority. At the maximum it must change groups. A change requires 4 s of outgoing yellow and at least 2 s of all-red. An occupied internal lane or a vehicle rear spanning the exit extends all-red. A further 120 s of obstruction fails the run. The manager checks the live clock and state around each step.
+Only `SignalManager` writes traffic-light states. Controllers submit requests; emergency priority follows the same minimum/maximum green and clearance rules.
 
-Within 150 m, `emergency_vehicle` requests use the inbound and intended exit edges. The earliest detection wins, then compatibility with current green, shorter distance and vehicle ID. Compatible vehicles share a 45 s hold budget starting at first grant. Interrupted requests cool down for 10 s. After two consecutive batches or 180 s of continuous ordinary red demand, the oldest waiting ordinary group can reserve a minimum green. This protects service opportunities. Clearance and earlier reservations can extend actual red time. Detection, grant, override, junction exit and exceptional outcomes are separate events.
+![Shared simulation and controller architecture](project_evidence/gallery/diagrams/system_architecture.svg)
 
-### State, reward and replay
+## Simulation videos
 
-Observation v2 contains 153 float32 values clipped to [0,1]. The input order is fixed in model metadata.
+Click a preview to open its MP4 file. If GitHub shows a file page, use **View raw** or **Download raw file** to play it locally. These are silent H.264 videos at 1920 × 1080; each 25 s clip shows 100 simulation seconds at **4× playback speed**.
 
-| Indices | Inputs |
+| Fixed-time with emergency priority | Frozen DQN with emergency priority |
 |---|---|
-| 0–79 | Binary occupancy for W, N, E, S, each with general lanes 0–2 and left lane 3. Ten distance bins per group have boundaries at 7, 14, 21, 28, 40, 60, 100, 160 and 400 m. |
-| 80–83 | Stopped counts in N, E, S, W order divided by 30 vehicles |
-| 84–143 | W, N, E, S × right, through, left. Each movement has emergency presence, count/4, nearest proximity (1 − distance/range), greatest stopped time/60 s and stopped-at-red flag. |
-| 144–152 | Four green indicators, elapsed green/60 s and four red ages/180 s |
+| [![Fixed-time high asymmetric traffic](project_evidence/gallery/screenshots/fixed-time-high-asymmetric.png)](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [![DQN high asymmetric traffic](project_evidence/gallery/screenshots/high-asymmetric.png)](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
+| [Watch fixed-time](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [Watch frozen DQN](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
 
-The policy can observe emergencies up to 750 m away (`observation.ini`). Mandatory priority begins at 150 m (`emergency.ini`). This gives the network information before preemption suspends decisions. Earlier v1 bundles use different feature semantics and must be kept with their original code.
+All six scenarios are available for both controllers:
 
-For each one-second tick, let N and E be increments of normal and emergency inbound stopped vehicle-seconds. Let Q be the total stopped count at the start of that tick. The default reward is
+| Demand | Approach distribution | Scenario seed | Fixed-time | Frozen DQN |
+|---|---|---:|---|---|
+| Low | Symmetric | 100000 | [Video](project_evidence/gallery/videos/fixed-time-low-symmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-low-symmetric.mp4) |
+| Moderate | Symmetric | 100001 | [Video](project_evidence/gallery/videos/fixed-time-moderate-symmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-moderate-symmetric.mp4) |
+| High | Symmetric | 100002 | [Video](project_evidence/gallery/videos/fixed-time-high-symmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-high-symmetric.mp4) |
+| Low | Asymmetric | 100003 | [Video](project_evidence/gallery/videos/fixed-time-low-asymmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-low-asymmetric.mp4) |
+| Moderate | Asymmetric | 100004 | [Video](project_evidence/gallery/videos/fixed-time-moderate-asymmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-moderate-asymmetric.mp4) |
+| High | Asymmetric | 100005 | [Video](project_evidence/gallery/videos/fixed-time-high-asymmetric.mp4) | [Video](project_evidence/gallery/videos/greedy-dqn-high-asymmetric.mp4) |
 
-```text
-u = −(wN N + wE E) / SW − wQ Q Δt / SQ
-  = −(N + 5 E) / 10 − Q × 1 s / 100
-```
+These demonstrations use **36/54/72 vehicles, 90 s demand, 150 s clearance and emergency probability 0.12** so the behavior is visible in short clips. Each controller pair uses the same route bytes and SUMO seed. Production defaults use **500/1,000/1,500 vehicles and emergency probability 0.005**. The gallery's frozen policy comes from CPU checkpoint 96; it is separate from the independent GPU training run. See [capture settings and provenance](project_evidence/README.md#provenance-and-reproduction).
 
-The scales are 10 and 100 vehicle-seconds. The queue term adds 0.01 to the class-specific cost of 0.10 or 0.50 per stopped second. Queue exposure and stopped time therefore overlap. Vehicles leaving the approach never refund prior penalties. The episode reward is the undiscounted sum.
+## Emergency service, step by step
 
-After minimum green, ordinary decisions are at least 10 s apart. A replay sample retains the requested action and spans T seconds until the next eligible decision or horizon, including intervening clearance and overrides. Forced startup contributes only to episode totals. The target is `sum(gamma^k * u[k], k=0..T-1) + gamma^T * max Q_target(next)`, dropping the bootstrap at termination. The other three outputs keep their online predictions.
+In the high-asymmetric DQN demonstration, `vehicle_000006` is detected upstream at 48 s. The current group finishes its minimum green before the safety manager changes it:
 
-| Research setting | Default |
+| Yellow at 56 s | All-red at 60 s | Compatible green at 62 s |
+|---|---|---|
+| ![Outgoing group in yellow](project_evidence/gallery/screenshots/priority-yellow.png) | ![All signals red during clearance](project_evidence/gallery/screenshots/priority-all-red.png) | ![Compatible green and emergency grant](project_evidence/gallery/screenshots/priority-grant.png) |
+
+The trace records junction entry at **64 s** and the intended outgoing edge at **71 s**, giving **23 s from detection to observed exit** for this vehicle. A grant and an actual crossing are separate events. These are demonstration observations for one trip, not average emergency performance. [Full event trace](project_evidence/gallery/data/priority-events.json).
+
+| Signal/priority setting | Production default |
+|---|---:|
+| Minimum / maximum green | 10 / 60 s |
+| Yellow / minimum all-red | 4 / 2 s |
+| Emergency observation / priority range | 750 / 150 m |
+| Maximum priority hold / cooldown | 45 / 10 s |
+| Maximum consecutive priority batches | 2 |
+
+An occupied junction extends all-red; a configured obstruction timeout fails the run. Priority cannot skip clearance or extend green past the maximum.
+
+## Training evidence and current status
+
+![Completed CPU training and validation history](project_evidence/gallery/figures/training-history.png)
+
+| Evidence | Observed status |
 |---|---|
-| Network and optimization | 153 → 5 × 400 ReLU → 4 linear, Adam 0.001, mean squared error |
-| Replay | FIFO 50,000 transitions, warmup 600, uniform batches of 100 without replacement, 32 updates per eligible episode |
-| Target and exploration | Hard copy every 100 updates, discount 0.98 per second, linear epsilon 1 → 0.01 over 120 episodes |
-| Sampling | Shuffled six-cell blocks, root seed 42, validation every 12 episodes |
+| Completed CPU run | 120 training episodes, 3,808 optimizer updates |
+| Model selection | Checkpoint 96 selected by greedy six-scenario validation; final checkpoint 120 retained |
+| CUDA verification | RTX 3050 Laptop GPU; matrix multiplication executed on `GPU:0` |
+| GPU smoke run | Six training episodes, 12 validation runs, 18 optimizer updates; model export completed |
+| Separate full GPU run | Launched for 120 episodes; monitor its local logs and `status.json` |
+| Held-out research comparison | Full six-scenario × ten-seed evaluation remains pending |
 
-## Install
+The chart is generated from the published [episode CSV](project_evidence/gallery/data/training-episodes.csv), [loss CSV](project_evidence/gallery/data/training-loss.csv) and [selection report](project_evidence/gallery/data/model-selection.json). Training scenarios vary between episodes; the trajectories are training diagnostics. They do not measure a paired advantage over fixed-time control. [GPU verification record](project_evidence/gallery/data/gpu-verification.json).
 
-Use **64-bit Python 3.11** in a fresh virtual environment. The pinned [requirements](requirements.txt) install **Eclipse SUMO 1.28.0**, its data, TraCI and sumolib alongside TensorFlow 2.16.1 and Keras 3.3.3. If an older environment already occupies `.venv`, use a new name such as `.venv311` throughout these commands.
+The CPU run used Python 3.12.16 and SUMO 1.25.0. The regenerated demonstrations and current pinned GPU environment use Python 3.11.18 and SUMO 1.28.0. Keep old checkpoints with their original settings when resuming training. See [validation evidence](docs/VALIDATION_REPORT.md) and the [progress ledger](PROGRESS.md) for historical commands and platform coverage.
 
-On Linux, run from the project directory.
+## Quick start
 
-```sh
-python3.11 -m venv .venv
-. .venv/bin/activate
+For a fresh Linux checkout, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run from the repository root:
+
+```bash
+uv venv --python 3.11.18 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
 unset SUMO_HOME
-python -m pip install -r requirements.txt
+.venv/bin/python main.py validate
+.venv/bin/python main.py smoke
 ```
 
-On Windows, run in PowerShell from the project directory.
+The requirements pin TensorFlow 2.16.1, Keras 3.3.3, NumPy 1.26.4, and SUMO/TraCI/sumolib 1.28.0. The packaged SUMO binary is preferred when `SUMO_HOME` is unset. Use [train_colab.ipynb](train_colab.ipynb) for the separate Colab CPU workflow; its training output streams into the notebook and Drive log.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-Remove-Item Env:SUMO_HOME -ErrorAction SilentlyContinue
-python -m pip install -r requirements.txt
-```
+### Train on CPU
 
-Keep the environment active for the commands below. Clearing `SUMO_HOME` in this shell prevents a previous system installation from overriding the packaged simulator. For a separate installation, set `SUMO_HOME` to the matching 1.28.0 directory containing `bin/` and `data/`. The launcher checks `SUMO_HOME/bin`, the Python environment’s scripts directory, then `PATH`. It verifies the server version over TraCI.
-
-For optional NVIDIA acceleration on Linux or WSL2 with a compatible driver, install the matching extra with `python -m pip install "tensorflow[and-cuda]==2.16.1"`. Check device visibility with `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. Install SUMO inside WSL when running the project there. Native Windows users may need the Visual C++ Redistributable. [TensorFlow installation and platform requirements](https://www.tensorflow.org/install/pip)
-
-## Run
-
-```sh
-python --version
-sumo --version
-python -m pip check
-python main.py validate
-python main.py smoke
-python -m pytest -q tests
-python main.py --help
-```
-
-The smoke command opens a localhost TraCI connection and verifies the original network, static program, 20 controlled links and conflict matrix. It uses the shared signal manager for 70 one-second steps on the supplied route snapshot. The repeated action 0 request exercises a maximum-green rollover under the default settings. Set gui in smoke.ini to true for interactive inspection.
-
-## Train on Google Colab
-
-Open [train_colab.ipynb](train_colab.ipynb) in a CPU runtime, set `revision` to the Git branch or commit containing these changes, and run the cells in order. The notebook mounts Drive, creates a Python 3.11.18 environment, installs the same requirements, then validates the configuration and runs a headless smoke test.
-
-The training cell runs the 120-episode profile and saves checkpoints in `MyDrive/traffic-training/py311-sumo128/full-dqn`. After completion, the export cell bundles `best/`, `final/` and `selection.json` into `dqn-models.tar.gz` next to the run folder. To resume, use the same commit and exact software versions, including the Python patch version. Start a fresh run for checkpoints created under a different runtime.
-
-## Train the DQN
-
-From the repository root, launch the full CPU training profile in a new output directory:
-
-```sh
-python main.py --configs configs train --device cpu --output results/training/full-v2
-```
-
-Use a fresh directory. For long sessions consider a terminal multiplexer. Monitor `status.json` and the latest `checkpoint-*` directory. The older local `full-01` run stopped before a committed checkpoint and predates observation v2. Leave it intact.
-
-The full profile uses 120 episodes so each of the six cells receives 20 training runs. The 500/1,000/1,500 vehicle demand levels span the legacy moderate load. Independent emergency draws use probability 0.005. The default retains five 400-unit hidden layers and applies up to 32 minibatch updates after each episode once 600 replay samples are available. These are pilot defaults. Set `sampling` to `shuffled` for seeded permutations within each six-episode block, or `cyclic` for a fixed balanced order. `training_seed` controls scheduling and the derived initializer, exploration and replay streams. Each cell uses a fresh training scenario seed on each visit.
-
-For a short CPU exercise use a fresh output directory:
-
-```sh
-python main.py --configs configs/smoke_training train --output results/training/my-smoke
-```
-
-This profile uses six 120-second episodes, 6/9/12 vehicles, two 16-unit layers and emergency probability 0.35 to exercise priority. For GPU use `--device gpu` in an environment with a TensorFlow-visible GPU. On Windows use the project's virtual environment Python executable.
-
-Every validation interval (12 full episodes or 3 smoke episodes), and at the end, the frozen greedy policy runs once on each of six fixed validation bundles. Selection maximizes the unweighted mean of undiscounted reward per simulated second across the six cells. The earlier checkpoint wins an exact tie. Fixed inputs give every candidate the same demand. Report unfinished vehicles alongside this observed-horizon score. Testing seeds are reserved for later paired evaluation.
-
-The run directory contains the effective configuration, immutable inputs, per-run vehicle CSVs and emergency events, checkpoint histories, `episodes.csv`, `loss.csv`, `selection.json`, and loadable `best/` and `final/` bundles. Mean class wait uses inserted vehicles, including accrued wait for unfinished trips. Empty denominators produce blank CSV values. Queue lengths are time averages in vehicles and arrivals/hour uses the full horizon.
-
-To resume, repeat the original train command with `--resume`. A published checkpoint restores the model, optimizer, target, update count, replay ring and both RNG states. Work since the last published validation checkpoint is repeated. A hard process kill may leave `.training.lock`; check its PID is no longer running before removing that stale file. For separate greedy inference use `python main.py --configs CONFIG_DIRECTORY test --model RUN_DIRECTORY/best --scenario SAVED_SCENARIO_DIRECTORY`.
-
-### Watch training in SUMO-GUI
-
-Training runs headlessly by default. To watch a short run, make sure `sumo-gui` is available through `SUMO_HOME` or `PATH`. Set `gui = true` under `[training]` in `configs/smoke_training/training.ini`. From the repository root, with your Python environment active, run this command with a fresh output directory.
-
-```sh
-python main.py --configs configs/smoke_training train --device cpu --output results/training/gui-demo
-```
-
-A SUMO-GUI window opens for each training episode and closes when that episode ends. To watch validation too, set `gui = true` under `[testing]` in `configs/smoke_training/testing.ini`. The trainer reads these settings at startup, so editing them during a run takes effect the next time you launch training.
-
-## Check the DQN
-
-```sh
-python -m pytest -q tests/test_observation_reward.py tests/test_dqn.py
-python -m pytest -q tests/test_managed_sumo.py -k dqn
-```
-
-The Keras DQN takes 153 normalized features and predicts four request values in the verified legacy action order. The original 80 occupancy cells are joined by approach queues, movement-specific emergency features and signal timing. The reward charges observed stopped time and time-averaged queue exposure. Each emergency stopped second carries five times the default normal wait penalty. The managed smoke runs a short test episode with an emergency override and takes a replay update. See the [feature indices, reward equation and checkpoint contract](docs/ARCHITECTURE.md#observation-reward-and-learning).
-
-## Generate a scenario
-
-```sh
-python main.py generate --demand low --distribution symmetric --split testing --repetition 0
-```
-
-Choose low, moderate or high demand and symmetric or asymmetric approach weights. The research profile uses Weibull shape 2, 10 m/s departure speed and N/E/S/W shares of 25/25/25/25% or 40/10/40/10%. Edit `configs/scenario.ini` for counts, the demand window, clearance, Weibull or uniform arrivals, departure speed, movement probabilities, destination weights and emergency probability. Movement probabilities are in right, through, left order. For each origin, multiply those probabilities by the corresponding destination weights in N, E, S, W order, then normalize across its three legal exits. The default weights retain the original 12.5% right, 75% through, 12.5% left mix.
-
-Each scheduled vehicle independently has probability 0.005 of receiving the `emergency_vehicle` type. Both types use passenger permissions and identical dynamics. A seed can yield zero emergencies. The XML specifies a legal numeric departure lane, a numeric speed and a fixed route for each vehicle. For both Weibull and uniform arrivals, scheduled seconds fall inside the demand window and SUMO may defer actual insertion.
-
-`configs/seeds.ini` defines disjoint half-open ranges by start and count. Each range has 60,000 seeds starting at 123, 100000 and 200000 respectively for training, validation and testing. Within a split, seed = start + 6 × repetition + cell index. The cell order is low, moderate, high symmetric, followed by low, moderate, high asymmetric. Repetitions start at zero. The scenario seed also serves as the SUMO seed.
-
-The command writes `scenario.rou.xml` and `metadata.json` together below `results/scenarios/<split>/<category>/<seed>-<fingerprint>/`. Use `--output` to choose another root. Metadata records the configuration, scheduled vehicles, class counts, seeds and checksums. Repeating the same request verifies and reuses the saved files. Both controllers should call `load_scenario` on the same directory and pass its route file and saved SUMO seed to their runs.
-
-## Run the fixed-time baseline
-
-Pass the directory containing the generated route XML and metadata. The runner uses the bundle's SUMO seed and runs for its demand window plus saved post-demand clearance.
-
-```sh
-python main.py fixed-time --scenario /path/to/generated/bundle --no-gui
-```
-
-Use `--gui` for SUMO GUI or omit both switches to use `testing.gui`. Set the cyclic action sequence and the green seconds for each slot in `configs/fixed_time.ini`. Defaults are 0, 1, 2, 3 with 10 seconds each. Each slot counts delivered ordinary green. An interrupted slot that has started yields to the next slot. An unstarted slot remains pending. This preserves cycle order without replaying an already served slot after preemption. Mandatory priority, fairness and clearance come from the shared manager.
-
-The command prints the path to an atomic JSON run record under `results/raw`. Use `--output DIRECTORY` to change the location. The record contains configuration, input hashes, seed, per-second planned requests and actual signals, events and wait totals. Repeating an identical run replaces its completed record. A failed execution writes a separate failure record.
-
-## Configuration and layout
-
-configs/ contains ten INIs named fixed_time, training, testing, scenario, signal, emergency, observation, reward, seeds and smoke. Use `python main.py --configs PATH validate` for an alternate directory. Phase 04 config directories use the default observation scales and decision spacing. Timings are seconds, detection range is metres and arm weights follow N,E,S,W. The 5,400 s demand window and 300 s additional clearance are separate. Demand counts and timing/reward defaults are pilot settings. The main experiment uses six scenarios with ten held-out seeds each. The smoke command uses the smoke, signal and emergency settings. See the [signal and preemption contract](docs/ARCHITECTURE.md#signal-control-and-emergency-service).
-
-traffic_control/ holds the shared control, observation, reward and learning code. `RunSeeds.derive` takes a root seed, stable numeric scenario index and repetition. The DQN uses the derived TensorFlow, Python and NumPy seed values for model initialization, exploration and replay. For a generated scenario, launch SUMO with the seed saved in its metadata.
-
-intersection/ includes byte-for-byte copies of the three original SUMO inputs from commit ae185bb1d461c72217a10a9a8dcfbab11d83e179 of the [reference project](https://github.com/aadi1011/Traffic-Light-Optimization-With-Reinforcement-Learning/tree/ae185bb1d461c72217a10a9a8dcfbab11d83e179/intersection). Future per-run routes belong in isolated run directories. models/ is reserved. Active checkpoints live under results/training/<run>/. results/ has training, raw, summaries and graphs directories. tests/ covers unit, model and headless SUMO integration checks. docs/ holds the original specification, architecture, audit, plan and requirements traceability. The optional historical-model checks read reference/models if present and skip explicitly on a standalone checkout.
-
-## Paired testing and raw metrics
-
-After full training publishes the validation-selected `best` bundle, launch the complete comparison from the repository root.
+Start with the short six-scenario smoke profile:
 
 ```bash
-python main.py --configs configs compare --model results/training/full-v2/best --output results/raw/full-v2
+.venv/bin/python -u main.py --configs configs/smoke_training train \
+  --device cpu --no-gui --output results/training/my-smoke
 ```
 
-The default in `testing.ini` is ten repetitions per cell. The six cells are low, moderate and high symmetric, then low, moderate and high asymmetric. Testing seed = 200000 + 6 × zero-based repetition + zero-based cell index. The default run uses 200000–200059. Override with `--runs N` per cell. Model metadata embeds training and validation seed ranges. Paired evaluation rejects missing provenance and overlapping testing seeds.
-
-For a complete short example including standalone inference, see the [execution guide](docs/EXECUTION_GUIDE.md).
-
-Each pair uses one saved route and manifest, including departure lane, speed and type. The common runner launches separate sequential SUMO sessions, fixed-time first and greedy DQN second, with the same network, SUMO seed, one-second steps, demand plus clearance horizon, safety manager and emergency arbitration. It checks route hashes before and after simulation and checks frozen weights. The weight digest identifies the paired experiment even on baseline rows.
-
-Repeat the same command to resume. Each controller publishes a directory atomically with checksummed CSVs and a completion record. The pair completion record follows both runs. Check `status.json` before using the consolidated `runs.csv`. Interrupted runs leave individual completed records available for reuse. Simulation errors are appended to `failures.jsonl`. After a hard kill, check that the PID in `.evaluation.lock` is inactive before removing that lock. Use a fresh output directory for changed configurations or models. The experiment snapshot records effective settings, model metadata and software versions.
-
-Within each pair and controller directory, `run.csv` contains one summary, `vehicles.csv` includes every scheduled ID, `events.csv` records priority and signal events, and `signals.csv` records every second. `intervals.csv` contains DQN decisions only. Fixed-time has no policy intervals.
-
-- Waiting counts each inbound second below 0.1 m/s. Mean wait includes every inserted vehicle, including zero waits and observations through the horizon for unfinished trips. Scheduled trips still pending insertion have blank waits. Separate observed delay includes insertion delay through the horizon.
-- Mean queue equals stopped vehicle-seconds divided by the entire horizon, including clearance. Approach means use the origin arm. Overall means pool vehicles across classes.
-- Throughput counts first observed junction exits onto outgoing edges per hour, excluding crossings inferred from teleportation. Arrivals per hour count completed journeys. Unfinished equals scheduled minus arrived, including pending insertions. Vehicle records include final location and teleport time when observed.
-- Emergency generated and evaluated counts mean scheduled and inserted. Clearance spans first detection in the configured zone through observed exit onto the intended outgoing edge. Only measured clearances enter the mean. Detected vehicles without that endpoint are counted separately. Blank estimates indicate missing measurements. Counts remain numeric even with no emergencies.
-
-## Analyze saved results and regenerate figures
-
-Run the two offline commands independently from the project root. The example uses the saved functional smoke experiment. For the research dataset, use the corresponding full-run CSVs, output directories and dataset label. The label appears in every summary table and figure.
+For the full 120-episode profile:
 
 ```bash
-python main.py analyze --runs results/raw/phase10/runs.csv --output results/summaries/phase10 --label 'Phase 10 smoke'
-python main.py visualize --analysis results/summaries/phase10 --training results/training/phase10/episodes.csv --output results/graphs/phase10 --pdf
+.venv/bin/python -u main.py train \
+  --device cpu --no-gui --output results/training/my-run
 ```
 
-- `summary.csv` gives each valid completed run equal weight within its scenario and controller. It reports the sample SD and a two-sided Student t interval for the mean. For vehicle means it also gives a separate pooled mean and vehicle denominator. Run-level intervals assume independent seeds and approximately normal sampling of the mean.
-- `pairs.csv` retains seed, controller values, completion status, emergency counts and DQN minus fixed-time differences. `comparison.csv` summarizes those differences over jointly observed seeds, including the median and percentile 95% interval from 10,000 resamples of seed pairs with RNG seed 4901. Small samples limit interval reliability. One observation yields a point estimate with blank SD and interval. Missing controllers or measurements exclude only the affected comparisons.
-- Percentage improvement divides the signed change by the fixed-time value. The summary uses the sum of changes over the sum of fixed-time values on the same eligible pairs. Positive indicates improvement, with decreasing waits and increasing throughput preferred. A zero baseline or descriptive exposure count gives a blank percentage.
-- `primary_tests.csv` reports two-sided exact sign tests of emergency delay per scheduled emergency, including insertion delay through the horizon. Ties are counted separately and excluded from the test. Holm adjustment uses the six planned scenarios. The source hash and resampling settings are in `analysis.json`.
-- The eleven figures cover the three class/population waiting times, intersection and approach queues, normal throughput, emergency clearance, paired waiting-time differences grouped by demand and distribution, and two training histories. Category labels show eligible sample counts. Training waiting time pools stopped seconds across inserted normal and emergency vehicles within each training episode. PNG resolution is 320 DPI. Add `--pdf` for vector copies. `figures.json` records filenames, settings and source CSV hashes.
+Use a new output directory for a new experiment. To resume a published checkpoint, repeat the original command with `--resume`, keeping the configuration, software versions and device unchanged. After an unclean interruption, verify the PID in `.training.lock` has stopped before removing a stale lock.
 
+### Train on an NVIDIA GPU
 
-## Known limitations
+Create a separate environment so existing CPU runs remain reproducible:
 
-This is a simulation of one junction with passenger dynamics and perfect TraCI visibility. It assumes one-second steps and observes only inbound stops. Downstream delay, sensor error and real-road safety are outside the model. A grant cannot guarantee passage. Short horizons censor trips, and rare emergency counts can leave estimates undefined. The smoke profile deliberately increases emergency frequency and uses tiny networks. Its one pair per cell cannot establish convergence or comparative performance. The proposed research settings still require calibration and a recorded freeze. Windows, GUI and GPU runs remain unverified. Generated artifacts are local and excluded from Git.
+```bash
+uv venv --python 3.11.18 .venv-gpu
+uv pip install --python .venv-gpu/bin/python -r requirements-gpu.txt
+./scripts/train_gpu.sh results/training/my-gpu-run
+```
 
-## Final university submission
+The launcher sets CUDA library/compiler paths, verifies actual GPU computation, enables memory growth and exports the completed model bundles automatically. For a persistent terminal session, run `tmux new-session -d -s traffic-gpu './scripts/train_gpu.sh results/training/my-gpu-run'`. SUMO and TraCI still execute on the CPU. See [TensorFlow's GPU requirements](https://www.tensorflow.org/install/pip).
 
-Git excludes generated output under `project_evidence/`, including the local `RUNBOOK.md` and `EVIDENCE_INDEX.md` when present. Follow the [execution guide](docs/EXECUTION_GUIDE.md) for training, evaluation and plot commands from a fresh checkout.
+Monitor a local run with:
+
+```bash
+tail -f project_evidence/training_logs/rtx3050-training.log
+cat results/training/my-gpu-run/status.json
+```
+
+### Saved models
+
+Training publishes complete `best/` and `final/` bundles inside the run directory. The GPU launcher also exports both to `models/<run-name>/`. To export a completed CPU run:
+
+```bash
+.venv/bin/python scripts/export_models.py \
+  --run results/training/my-run --output models/my-run
+```
+
+Keep `online.keras`, `metadata.json` and `target.weights.h5` together. The loader validates the feature order, four-action order, reward/timing contract and hashes. Model binaries, replay checkpoints and generated run folders remain local and are excluded from Git.
+
+### Watch SUMO and reproduce captures
+
+```bash
+.venv/bin/python main.py --configs configs/smoke_training train \
+  --device cpu --gui --output results/training/my-gui-run
+```
+
+GUI sessions select **real world** automatically. To record selected episodes, add `--evidence project_evidence --gui-episodes 1,3,6`. Add `--window-screenshots` for toolbar captures on Linux X11 with ImageMagick, xwininfo and xprop installed. `--view-half-extent-metres` controls the camera, with a 30 m default.
+
+To regenerate the six-scenario demonstrations after training:
+
+```bash
+.venv/bin/python scripts/regenerate_evidence.py \
+  --model results/training/my-run/best --window-screenshots
+.venv/bin/python scripts/evidence_index.py
+```
+
+The committed gallery is curated separately; new raw captures stay ignored until reviewed. To regenerate the published training chart from its CSVs, run `.venv/bin/python scripts/plot_training_evidence.py`.
+
+## Evaluate and analyze
+
+The intended research matrix has **60 matched scenario/seed pairs, 120 controller runs**, with disjoint training, validation and testing seeds. Complete it with a frozen model before drawing performance conclusions:
+
+```bash
+.venv/bin/python main.py compare --model results/training/my-run/best \
+  --output results/raw/my-comparison
+.venv/bin/python main.py analyze --runs results/raw/my-comparison/runs.csv \
+  --output results/summaries/my-comparison --label 'Held-out paired evaluation'
+.venv/bin/python main.py visualize --analysis results/summaries/my-comparison \
+  --training results/training/my-run/episodes.csv --output results/graphs/my-comparison --pdf
+```
+
+Measurements separate normal and emergency vehicles, expose scheduled/inserted/completed/censored counts, and report stopped time, queue exposure, throughput and emergency detection-to-clear durations. Analysis retains within-seed pairing and missing values. See the [experiment protocol](docs/EXPERIMENT_PROTOCOL.md) for the preregistered outcomes, uncertainty and tests.
+
+## Code and documentation
+
+| Location | Purpose |
+|---|---|
+| [traffic_control/](traffic_control/) | Shared runner, safety, priority, observation/reward, DQN, metrics and analysis |
+| [configs/](configs/) | Production settings, smoke profile and GUI view |
+| [intersection/](intersection/) | Preserved original network geometry and SUMO inputs |
+| [tests/](tests/) | Pure logic and headless SUMO integration checks |
+| [project_evidence/](project_evidence/README.md) | Curated screenshots, video pairs, diagrams, CSVs and provenance |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Contracts, features, reward and model serialization |
+| [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirements mapped to implementation and acceptance evidence |
+| [PROGRESS.md](PROGRESS.md) | Commands, measured outcomes and outstanding work |
+
+Run the verification suite with `env -u SUMO_HOME CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q -ra tests`. The latest recorded suite passed **117 tests**; the separate GPU smoke evidence is recorded above.
+
+## GitHub contents
+
+The repository includes source code, configuration, documentation and the compact [curated evidence gallery](project_evidence/README.md). Virtual environments, caches, downloaded CUDA wheels, raw capture batches, logs, models and run/replay outputs are ignored. Videos are linked as MP4 files with image previews; no external hosting or generated HTML player is required.
+
+Before committing, run `python3 scripts/check_repository.py` to check local Markdown links, gallery hashes, accidental generated files and upload size. See [GitHub's file-size guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) for repository and release limits.
+
+## Limits and provenance
+
+This is a one-junction simulation with passenger vehicle dynamics, perfect TraCI visibility and one-second steps. It measures inbound stops; grants do not guarantee immediate passage. Horizon censoring, rare emergencies, one training initialization and untested real-world sensing limit generalization. Windows and hosted Colab remain unverified here. Comparative research conclusions require the full held-out matrix.
+
+The original network and starting controller design come from [aadi1011/Traffic-Light-Optimization-With-Reinforcement-Learning](https://github.com/aadi1011/Traffic-Light-Optimization-With-Reinforcement-Learning). The [repository audit](docs/REPOSITORY_ANALYSIS.md) records asset hashes and historical behavior; the ignored nested reference checkout is preserved locally.

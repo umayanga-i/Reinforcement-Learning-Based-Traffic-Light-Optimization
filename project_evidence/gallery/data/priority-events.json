@@ -1,0 +1,771 @@
+[
+  {
+    "time_s": 0,
+    "event": "started",
+    "action": 0,
+    "stage": "green"
+  },
+  {
+    "time_s": 40,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 0,
+    "stage": "yellow",
+    "action": 0,
+    "target": 1,
+    "reason": "controller",
+    "previous_duration_s": 40,
+    "signal_state": "yyyyrrrrrryyyyrrrrrr"
+  },
+  {
+    "time_s": 44,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 0,
+    "stage": "all_red",
+    "action": 0,
+    "target": 1,
+    "reason": "controller",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 46,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 0,
+    "stage": "green",
+    "action": 1,
+    "target": 1,
+    "reason": "controller",
+    "previous_duration_s": 2,
+    "signal_state": "rrrrGrrrrrrrrrGrrrrr"
+  },
+  {
+    "time_s": 48,
+    "event": "detected",
+    "vehicle": "vehicle_000006",
+    "action": 0,
+    "approach": "S2TL",
+    "exit_edge": "TL2N",
+    "distance_m": 138.38322570752393,
+    "compatible": false
+  },
+  {
+    "time_s": 48,
+    "event": "priority_request",
+    "vehicle": "vehicle_000006",
+    "action": 0,
+    "compatible": false
+  },
+  {
+    "time_s": 48,
+    "event": "override_started",
+    "normal_action": 1,
+    "target": 0,
+    "reason": "priority"
+  },
+  {
+    "time_s": 53,
+    "event": "detected",
+    "vehicle": "vehicle_000014",
+    "action": 2,
+    "approach": "E2TL",
+    "exit_edge": "TL2W",
+    "distance_m": 139.88365865633864,
+    "compatible": false
+  },
+  {
+    "time_s": 54,
+    "event": "detected",
+    "vehicle": "vehicle_000011",
+    "action": 2,
+    "approach": "E2TL",
+    "exit_edge": "TL2W",
+    "distance_m": 149.81458945216048,
+    "compatible": false
+  },
+  {
+    "time_s": 54,
+    "event": "detected",
+    "vehicle": "vehicle_000039",
+    "action": 0,
+    "approach": "N2TL",
+    "exit_edge": "TL2W",
+    "distance_m": 136.7968476485372,
+    "compatible": false
+  },
+  {
+    "time_s": 56,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 1,
+    "stage": "yellow",
+    "action": 1,
+    "target": 0,
+    "reason": "priority",
+    "previous_duration_s": 10,
+    "signal_state": "rrrryrrrrrrrrryrrrrr"
+  },
+  {
+    "time_s": 58,
+    "event": "detected",
+    "vehicle": "vehicle_000007",
+    "action": 1,
+    "approach": "N2TL",
+    "exit_edge": "TL2E",
+    "distance_m": 137.61978095324287,
+    "compatible": false
+  },
+  {
+    "time_s": 60,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 1,
+    "stage": "all_red",
+    "action": 1,
+    "target": 0,
+    "reason": "priority",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 62,
+    "event": "detected",
+    "vehicle": "vehicle_000048",
+    "action": 0,
+    "approach": "S2TL",
+    "exit_edge": "TL2N",
+    "distance_m": 138.29151385344142,
+    "compatible": false
+  },
+  {
+    "time_s": 62,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 1,
+    "stage": "green",
+    "action": 0,
+    "target": 0,
+    "reason": "priority",
+    "previous_duration_s": 2,
+    "signal_state": "GGGGrrrrrrGGGGrrrrrr"
+  },
+  {
+    "time_s": 62,
+    "event": "grant",
+    "vehicle": "vehicle_000006",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 62,
+    "event": "grant",
+    "vehicle": "vehicle_000039",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 62,
+    "event": "grant",
+    "vehicle": "vehicle_000048",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 64,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000006",
+    "action": 0
+  },
+  {
+    "time_s": 65,
+    "event": "detected",
+    "vehicle": "vehicle_000068",
+    "action": 0,
+    "approach": "N2TL",
+    "exit_edge": "TL2W",
+    "distance_m": 139.04701116909314,
+    "compatible": true
+  },
+  {
+    "time_s": 65,
+    "event": "grant",
+    "vehicle": "vehicle_000068",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 68,
+    "event": "detected",
+    "vehicle": "vehicle_000042",
+    "action": 0,
+    "approach": "S2TL",
+    "exit_edge": "TL2N",
+    "distance_m": 149.8801823216029,
+    "compatible": true
+  },
+  {
+    "time_s": 68,
+    "event": "grant",
+    "vehicle": "vehicle_000042",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 71,
+    "event": "cleared",
+    "vehicle": "vehicle_000006",
+    "action": 0,
+    "detected_s": 48,
+    "elapsed_s": 23,
+    "inbound": false
+  },
+  {
+    "time_s": 71,
+    "event": "release",
+    "vehicle": "vehicle_000006",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 71,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000039",
+    "action": 0
+  },
+  {
+    "time_s": 73,
+    "event": "cleared",
+    "vehicle": "vehicle_000039",
+    "action": 0,
+    "detected_s": 54,
+    "elapsed_s": 19,
+    "inbound": false
+  },
+  {
+    "time_s": 73,
+    "event": "release",
+    "vehicle": "vehicle_000039",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 73,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000048",
+    "action": 0
+  },
+  {
+    "time_s": 75,
+    "event": "cleared",
+    "vehicle": "vehicle_000048",
+    "action": 0,
+    "detected_s": 62,
+    "elapsed_s": 13,
+    "inbound": false
+  },
+  {
+    "time_s": 75,
+    "event": "release",
+    "vehicle": "vehicle_000048",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 77,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000068",
+    "action": 0
+  },
+  {
+    "time_s": 77,
+    "event": "detected",
+    "vehicle": "vehicle_000067",
+    "action": 0,
+    "approach": "N2TL",
+    "exit_edge": "TL2S",
+    "distance_m": 138.1697183248591,
+    "compatible": true
+  },
+  {
+    "time_s": 77,
+    "event": "grant",
+    "vehicle": "vehicle_000067",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 78,
+    "event": "cleared",
+    "vehicle": "vehicle_000068",
+    "action": 0,
+    "detected_s": 65,
+    "elapsed_s": 13,
+    "inbound": false
+  },
+  {
+    "time_s": 78,
+    "event": "release",
+    "vehicle": "vehicle_000068",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 79,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000042",
+    "action": 0
+  },
+  {
+    "time_s": 82,
+    "event": "cleared",
+    "vehicle": "vehicle_000042",
+    "action": 0,
+    "detected_s": 68,
+    "elapsed_s": 14,
+    "inbound": false
+  },
+  {
+    "time_s": 82,
+    "event": "release",
+    "vehicle": "vehicle_000042",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 83,
+    "event": "detected",
+    "vehicle": "vehicle_000036",
+    "action": 0,
+    "approach": "S2TL",
+    "exit_edge": "TL2E",
+    "distance_m": 139.0132225432577,
+    "compatible": true
+  },
+  {
+    "time_s": 83,
+    "event": "grant",
+    "vehicle": "vehicle_000036",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 88,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000067",
+    "action": 0
+  },
+  {
+    "time_s": 88,
+    "event": "detected",
+    "vehicle": "vehicle_000001",
+    "action": 0,
+    "approach": "N2TL",
+    "exit_edge": "TL2S",
+    "distance_m": 137.60252445793287,
+    "compatible": true
+  },
+  {
+    "time_s": 88,
+    "event": "grant",
+    "vehicle": "vehicle_000001",
+    "action": 0,
+    "hold_started_s": 62
+  },
+  {
+    "time_s": 90,
+    "event": "cleared",
+    "vehicle": "vehicle_000067",
+    "action": 0,
+    "detected_s": 77,
+    "elapsed_s": 13,
+    "inbound": false
+  },
+  {
+    "time_s": 90,
+    "event": "release",
+    "vehicle": "vehicle_000067",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 94,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000036",
+    "action": 0
+  },
+  {
+    "time_s": 96,
+    "event": "cleared",
+    "vehicle": "vehicle_000036",
+    "action": 0,
+    "detected_s": 83,
+    "elapsed_s": 13,
+    "inbound": false
+  },
+  {
+    "time_s": 96,
+    "event": "release",
+    "vehicle": "vehicle_000036",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 99,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000001",
+    "action": 0
+  },
+  {
+    "time_s": 101,
+    "event": "cleared",
+    "vehicle": "vehicle_000001",
+    "action": 0,
+    "detected_s": 88,
+    "elapsed_s": 13,
+    "inbound": false
+  },
+  {
+    "time_s": 101,
+    "event": "release",
+    "vehicle": "vehicle_000001",
+    "action": 0,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 101,
+    "event": "priority_request",
+    "vehicle": "vehicle_000014",
+    "action": 2,
+    "compatible": false
+  },
+  {
+    "time_s": 101,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 0,
+    "stage": "yellow",
+    "action": 0,
+    "target": 2,
+    "reason": "priority",
+    "previous_duration_s": 39,
+    "signal_state": "yyyyrrrrrryyyyrrrrrr"
+  },
+  {
+    "time_s": 101,
+    "event": "override_ended",
+    "target": 0,
+    "reason": "priority"
+  },
+  {
+    "time_s": 101,
+    "event": "override_started",
+    "normal_action": 1,
+    "target": 2,
+    "reason": "priority"
+  },
+  {
+    "time_s": 105,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 0,
+    "stage": "all_red",
+    "action": 0,
+    "target": 2,
+    "reason": "priority",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 107,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 0,
+    "stage": "green",
+    "action": 2,
+    "target": 2,
+    "reason": "priority",
+    "previous_duration_s": 2,
+    "signal_state": "rrrrrGGGGrrrrrrGGGGr"
+  },
+  {
+    "time_s": 107,
+    "event": "grant",
+    "vehicle": "vehicle_000011",
+    "action": 2,
+    "hold_started_s": 107
+  },
+  {
+    "time_s": 107,
+    "event": "grant",
+    "vehicle": "vehicle_000014",
+    "action": 2,
+    "hold_started_s": 107
+  },
+  {
+    "time_s": 109,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000011",
+    "action": 2
+  },
+  {
+    "time_s": 109,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000014",
+    "action": 2
+  },
+  {
+    "time_s": 116,
+    "event": "cleared",
+    "vehicle": "vehicle_000011",
+    "action": 2,
+    "detected_s": 54,
+    "elapsed_s": 62,
+    "inbound": false
+  },
+  {
+    "time_s": 116,
+    "event": "release",
+    "vehicle": "vehicle_000011",
+    "action": 2,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 117,
+    "event": "cleared",
+    "vehicle": "vehicle_000014",
+    "action": 2,
+    "detected_s": 53,
+    "elapsed_s": 64,
+    "inbound": false
+  },
+  {
+    "time_s": 117,
+    "event": "release",
+    "vehicle": "vehicle_000014",
+    "action": 2,
+    "reason": "cleared",
+    "granted": true
+  },
+  {
+    "time_s": 117,
+    "event": "normal_service_reserved",
+    "action": 1,
+    "reason": "grant_limit",
+    "red_age_s": 60
+  },
+  {
+    "time_s": 117,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 2,
+    "stage": "yellow",
+    "action": 2,
+    "target": 1,
+    "reason": "normal_service",
+    "previous_duration_s": 10,
+    "signal_state": "rrrrryyyyrrrrrryyyyr"
+  },
+  {
+    "time_s": 117,
+    "event": "override_ended",
+    "target": 2,
+    "reason": "priority"
+  },
+  {
+    "time_s": 121,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 2,
+    "stage": "all_red",
+    "action": 2,
+    "target": 1,
+    "reason": "normal_service",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 123,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 2,
+    "stage": "green",
+    "action": 1,
+    "target": 1,
+    "reason": "normal_service",
+    "previous_duration_s": 2,
+    "signal_state": "rrrrGrrrrrrrrrGrrrrr"
+  },
+  {
+    "time_s": 123,
+    "event": "normal_service",
+    "action": 1,
+    "red_age_s": 66
+  },
+  {
+    "time_s": 125,
+    "event": "entered_junction",
+    "vehicle": "vehicle_000007",
+    "action": 1
+  },
+  {
+    "time_s": 133,
+    "event": "cleared",
+    "vehicle": "vehicle_000007",
+    "action": 1,
+    "detected_s": 58,
+    "elapsed_s": 75,
+    "inbound": false
+  },
+  {
+    "time_s": 133,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 1,
+    "stage": "yellow",
+    "action": 1,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 10,
+    "signal_state": "rrrryrrrrrrrrryrrrrr"
+  },
+  {
+    "time_s": 137,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 1,
+    "stage": "all_red",
+    "action": 1,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 139,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 1,
+    "stage": "green",
+    "action": 0,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 2,
+    "signal_state": "GGGGrrrrrrGGGGrrrrrr"
+  },
+  {
+    "time_s": 199,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 0,
+    "stage": "yellow",
+    "action": 0,
+    "target": 1,
+    "reason": "maximum_green",
+    "previous_duration_s": 60,
+    "signal_state": "yyyyrrrrrryyyyrrrrrr"
+  },
+  {
+    "time_s": 199,
+    "event": "override_started",
+    "normal_action": 0,
+    "target": 1,
+    "reason": "maximum_green"
+  },
+  {
+    "time_s": 200,
+    "event": "override_ended",
+    "target": 1,
+    "reason": "maximum_green"
+  },
+  {
+    "time_s": 203,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 0,
+    "stage": "all_red",
+    "action": 0,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 205,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 0,
+    "stage": "green",
+    "action": 1,
+    "target": 1,
+    "reason": "maximum_green",
+    "previous_duration_s": 2,
+    "signal_state": "rrrrGrrrrrrrrrGrrrrr"
+  },
+  {
+    "time_s": 205,
+    "event": "override_started",
+    "normal_action": 0,
+    "target": 1,
+    "reason": "maximum_green"
+  },
+  {
+    "time_s": 206,
+    "event": "override_ended",
+    "target": 1,
+    "reason": "maximum_green"
+  },
+  {
+    "time_s": 215,
+    "event": "transition",
+    "old_stage": "green",
+    "old_action": 1,
+    "stage": "yellow",
+    "action": 1,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 10,
+    "signal_state": "rrrryrrrrrrrrryrrrrr"
+  },
+  {
+    "time_s": 219,
+    "event": "transition",
+    "old_stage": "yellow",
+    "old_action": 1,
+    "stage": "all_red",
+    "action": 1,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 4,
+    "signal_state": "rrrrrrrrrrrrrrrrrrrr"
+  },
+  {
+    "time_s": 221,
+    "event": "transition",
+    "old_stage": "all_red",
+    "old_action": 1,
+    "stage": "green",
+    "action": 0,
+    "target": 0,
+    "reason": "controller",
+    "previous_duration_s": 2,
+    "signal_state": "GGGGrrrrrrGGGGrrrrrr"
+  },
+  {
+    "time_s": 240,
+    "event": "finished",
+    "stage": "green",
+    "action": 0,
+    "elapsed_s": 19
+  }
+]

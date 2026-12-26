@@ -1,0 +1,7 @@
+{
+  "best": "checkpoint-00000096",
+  "best_validation_reward_per_second": -0.5843380116959064,
+  "final": "checkpoint-00000120",
+  "initial_weights_sha256": "754c3b15cf32ce0b534bcaa01568fc0b429a25eff9cbb5bc17cc21a4fe4d5083",
+  "final_weights_sha256": "4181ad7946e9c74cb12329652908db97a0387539f8179f6a03e9c9677e493492"
+}

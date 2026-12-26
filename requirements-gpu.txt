@@ -1,0 +1,3 @@
+# Linux NVIDIA GPU environment; preserves the project's TensorFlow version.
+-r requirements.txt
+tensorflow[and-cuda]==2.16.1

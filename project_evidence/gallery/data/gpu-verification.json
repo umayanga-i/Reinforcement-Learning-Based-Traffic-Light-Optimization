@@ -1,0 +1,36 @@
+{
+  "python": "3.11.18",
+  "tensorflow": "2.16.1",
+  "gpus": [
+    {
+      "name": "/physical_device:GPU:0",
+      "compute_capability": [
+        8,
+        6
+      ],
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+    }
+  ],
+  "matrix_device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "matrix_result": 256.0,
+  "build": {
+    "cpu_compiler": "/usr/lib/llvm-17/bin/clang",
+    "cuda_compute_capabilities": [
+      "sm_50",
+      "sm_60",
+      "sm_70",
+      "sm_80",
+      "compute_90"
+    ],
+    "cuda_version": "12.3",
+    "cudnn_version": "8",
+    "is_cuda_build": true,
+    "is_rocm_build": false,
+    "is_tensorrt_build": true
+  },
+  "smoke_training_episodes": 6,
+  "smoke_validation_runs": 12,
+  "smoke_optimizer_updates": 18,
+  "smoke_status": "complete",
+  "production_status": "separate 120-episode GPU run launched; see local status.json"
+}

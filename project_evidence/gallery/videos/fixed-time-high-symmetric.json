@@ -1,0 +1,18 @@
+{
+  "file": "gallery/videos/fixed-time-high-symmetric.mp4",
+  "purpose": "clear-view-demonstration",
+  "controller": "fixed-time",
+  "scenario": "high-symmetric",
+  "seed": 100002,
+  "episode": 0,
+  "time_s": 48,
+  "description": "100 consecutive simulation seconds at 4 fps",
+  "events": [],
+  "route_sha256": "0216340c7f896017a612eb233a9ea73e99f94f63cbd44847135c48e90dafbeca",
+  "view_half_extent_metres": 30.0,
+  "scheme": "real world",
+  "sumo": "SUMO 1.28.0",
+  "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-high-symmetric-100002-ep0.mp4",
+  "sha256": "e718ae631a17e5b6ce979e79d75f21c4ef160f50f6ce3de616a6d6bb19d85e9d",
+  "caption": "fixed-time, high-symmetric, seed 100002; silent 25 s clip, four simulation seconds per playback second."
+}

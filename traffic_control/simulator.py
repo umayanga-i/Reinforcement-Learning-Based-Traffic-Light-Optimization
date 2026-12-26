@@ -54,7 +54,8 @@ def sumo_session(gui: bool, seed: int, route_file: Path | None = None) -> Iterat
     if route_file is not None:
         command.extend(("--route-files", str(route_file.resolve())))
     if gui:
-        command.extend(("--start", "--quit-on-end", "--window-size", "1280,800"))
+        command.extend(("--start", "--quit-on-end", "--window-size", "1280,800",
+                        "--gui-settings-file", str(ROOT / "configs" / "sumo_view.xml")))
     label = uuid4().hex
     traci.start(command, label=label, doSwitch=False, numRetries=3)
     connection = traci.getConnection(label)

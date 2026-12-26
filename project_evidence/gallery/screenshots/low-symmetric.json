@@ -1,0 +1,18 @@
+{
+  "file": "gallery/screenshots/low-symmetric.png",
+  "purpose": "clear-view-demonstration",
+  "controller": "greedy-dqn",
+  "scenario": "low-symmetric",
+  "seed": 100000,
+  "episode": 0,
+  "time_s": 100,
+  "description": "periodic (SUMO window)",
+  "events": [],
+  "route_sha256": "7e4e32b9854c109df54e60efabb6e8e0b27dc03f02f58bed9162a61684f65924",
+  "view_half_extent_metres": 30.0,
+  "scheme": "real world",
+  "sumo": "SUMO 1.28.0",
+  "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-low-symmetric-100000-ep0-00100s-periodic-window.png",
+  "sha256": "80f1755ab2b4ede84c2796d25b93941cb982a1ffe06c417cd6afaf84837a4602",
+  "caption": "Frozen DQN, low-symmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+}

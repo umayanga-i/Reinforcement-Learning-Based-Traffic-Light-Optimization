@@ -1,0 +1,18 @@
+{
+  "file": "gallery/videos/greedy-dqn-low-asymmetric.mp4",
+  "purpose": "clear-view-demonstration",
+  "controller": "greedy-dqn",
+  "scenario": "low-asymmetric",
+  "seed": 100003,
+  "episode": 0,
+  "time_s": 49,
+  "description": "100 consecutive simulation seconds at 4 fps",
+  "events": [],
+  "route_sha256": "331f39e59b3879249d01afda2f78f14378480ea776647236d53537907911e308",
+  "view_half_extent_metres": 30.0,
+  "scheme": "real world",
+  "sumo": "SUMO 1.28.0",
+  "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-low-asymmetric-100003-ep0.mp4",
+  "sha256": "e730136dca0f327e75e928c02e6934bbe7da0d8ec1071bbc936bde493f634bed",
+  "caption": "greedy-dqn, low-asymmetric, seed 100003; silent 25 s clip, four simulation seconds per playback second."
+}

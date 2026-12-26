@@ -1,0 +1,341 @@
+{
+  "description": "Reviewed screenshots, complete six-scenario video pairs and architecture illustrations.",
+  "artifacts": [
+    {
+      "file": "screenshots/intersection.png",
+      "source_file": "project_evidence/screenshots/01_intersection/clear-view-demonstration-fixed-time-high-symmetric-100002-ep0-00000s-intersection-window.png",
+      "sha256": "7208da82f6192a4d0b2433d79b332949a7ed0b2b5d5420c06929b19f6d13af6c",
+      "bytes": 29747,
+      "caption": "Verified four-arm intersection; real world scheme and close camera."
+    },
+    {
+      "file": "screenshots/low-symmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-low-symmetric-100000-ep0-00100s-periodic-window.png",
+      "sha256": "80f1755ab2b4ede84c2796d25b93941cb982a1ffe06c417cd6afaf84837a4602",
+      "bytes": 31946,
+      "caption": "Frozen DQN, low-symmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/low-asymmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-low-asymmetric-100003-ep0-00100s-periodic-window.png",
+      "sha256": "f462c1340ee2b78f6bda29c11a40c24f2cef7cc6252c7567aaefc2fc32d0523d",
+      "bytes": 34144,
+      "caption": "Frozen DQN, low-asymmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/moderate-symmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-moderate-symmetric-100001-ep0-00100s-periodic-window.png",
+      "sha256": "0e7619dbd810d441bdb45ae2fee14c9094b8e9fc8dd8edf43108faa4bc549ba8",
+      "bytes": 32553,
+      "caption": "Frozen DQN, moderate-symmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/moderate-asymmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-moderate-asymmetric-100004-ep0-00100s-periodic-window.png",
+      "sha256": "2655296c2b0f536a408e3e636ebff94a4988c0514b2f64854a4e41405fab7b93",
+      "bytes": 32454,
+      "caption": "Frozen DQN, moderate-asymmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/high-symmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-symmetric-100002-ep0-00100s-periodic-window.png",
+      "sha256": "8e90597ce118057f83d4c77ea72519e843496605c96db7e2116229e02dc167aa",
+      "bytes": 35870,
+      "caption": "Frozen DQN, high-symmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/high-asymmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00100s-periodic-window.png",
+      "sha256": "9f34077bab3299489629c60a0f0c49427d671b27f358d4e8d1f6f757526604ea",
+      "bytes": 33304,
+      "caption": "Frozen DQN, high-asymmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+    },
+    {
+      "file": "screenshots/fixed-time-high-symmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-fixed-time-high-symmetric-100002-ep0-00100s-periodic-window.png",
+      "sha256": "8e90597ce118057f83d4c77ea72519e843496605c96db7e2116229e02dc167aa",
+      "bytes": 35870,
+      "caption": "Fixed-time with shared emergency arbitration, high-symmetric, trigger 100 s."
+    },
+    {
+      "file": "screenshots/fixed-time-high-asymmetric.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-fixed-time-high-asymmetric-100005-ep0-00100s-periodic-window.png",
+      "sha256": "722244131e41cf362b50b2f68673bbf5caf469218b6565a02a3afbf53fb5a67c",
+      "bytes": 33270,
+      "caption": "Fixed-time with shared emergency arbitration, high-asymmetric, trigger 100 s."
+    },
+    {
+      "file": "screenshots/priority-yellow.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00056s-yellow.png",
+      "sha256": "a398494e76dc809ee4af00bb09957a256fc02a907d29e931c3475737d296b1ce",
+      "bytes": 6455,
+      "caption": "Outgoing N/S left group enters yellow at 56 s; minimum green has finished."
+    },
+    {
+      "file": "screenshots/priority-all-red.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00060s-all_red-periodic.png",
+      "sha256": "965c24509f12d59cde6a7271b0bf11aee3664e0c86991053ff742f2f326323bd",
+      "bytes": 7503,
+      "caption": "All signals red at 60 s after four seconds of yellow."
+    },
+    {
+      "file": "screenshots/priority-grant.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00062s-grant.png",
+      "sha256": "43efd53ff11e5259715d2eeaed88784b6ad8803f025daafe97f46da840939bf9",
+      "bytes": 8146,
+      "caption": "N/S through/right receives compatible green and the emergency batch is granted at 62 s."
+    },
+    {
+      "file": "screenshots/priority-junction-entry.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00064s-entered_junction.png",
+      "sha256": "49512065118053ec3975abda7d48dc502873196284d3f78eee254fbb671666f8",
+      "bytes": 8582,
+      "caption": "Vehicle vehicle_000006 is observed entering the junction at 64 s."
+    },
+    {
+      "file": "screenshots/priority-junction-exit.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00071s-cleared.png",
+      "sha256": "84ef5641b82892525f55e8dfb3a018d7658f95061b7cb6a05cffb3dee5d94e17",
+      "bytes": 9682,
+      "caption": "Vehicle vehicle_000006 is observed on its intended outgoing edge at 71 s."
+    },
+    {
+      "file": "screenshots/priority-ordinary-service.png",
+      "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0-00139s-resumed.png",
+      "sha256": "78087c101a2bf9fdec662b91c5c6d824b4e747d643b0410084c0cd019713e47b",
+      "bytes": 7354,
+      "caption": "The capture trigger records a return to ordinary control at 139 s."
+    },
+    {
+      "file": "videos/fixed-time-high-asymmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-high-asymmetric-100005-ep0.mp4",
+      "sha256": "e72c69c52f656d2098a1ec0354fb262f929dfa20eec3c07f6bc85f4e037e0071",
+      "bytes": 418734,
+      "caption": "fixed-time, high-asymmetric, seed 100005; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/fixed-time-high-symmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-high-symmetric-100002-ep0.mp4",
+      "sha256": "e718ae631a17e5b6ce979e79d75f21c4ef160f50f6ce3de616a6d6bb19d85e9d",
+      "bytes": 493803,
+      "caption": "fixed-time, high-symmetric, seed 100002; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/fixed-time-low-asymmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-low-asymmetric-100003-ep0.mp4",
+      "sha256": "1d57efd8f7a585eaf73fdafefd0abccf5a5b25d7ace9f24f39a450db0163e9e8",
+      "bytes": 287391,
+      "caption": "fixed-time, low-asymmetric, seed 100003; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/fixed-time-low-symmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-low-symmetric-100000-ep0.mp4",
+      "sha256": "bfd92ea890b70cb45f5446819cbee42524a1c5560be90197d56be3c19eee3184",
+      "bytes": 303590,
+      "caption": "fixed-time, low-symmetric, seed 100000; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/fixed-time-moderate-asymmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-moderate-asymmetric-100004-ep0.mp4",
+      "sha256": "4a8c5c1035f5d10c4dc93a4160ee4900f6ffae9a920257e1de983a5f66e2c21c",
+      "bytes": 313813,
+      "caption": "fixed-time, moderate-asymmetric, seed 100004; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/fixed-time-moderate-symmetric.mp4",
+      "source_file": "project_evidence/videos/fixed_time/clear-view-demonstration-fixed-time-moderate-symmetric-100001-ep0.mp4",
+      "sha256": "649f0f429175f053bd496bb2ce778cb4ea9d2200b8a35514fab6e27d3b7e41b4",
+      "bytes": 431862,
+      "caption": "fixed-time, moderate-symmetric, seed 100001; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-high-asymmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-high-asymmetric-100005-ep0.mp4",
+      "sha256": "2259d28cc8f529a32517ceb5b8a05c26d3be78488c4eef3fbf450d14afcb8669",
+      "bytes": 420115,
+      "caption": "greedy-dqn, high-asymmetric, seed 100005; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-high-symmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-high-symmetric-100002-ep0.mp4",
+      "sha256": "7741df1a04f6ae9c76ea1526928ac7899a6d091a1a8ae95dbac308411386ff9b",
+      "bytes": 494932,
+      "caption": "greedy-dqn, high-symmetric, seed 100002; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-low-asymmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-low-asymmetric-100003-ep0.mp4",
+      "sha256": "e730136dca0f327e75e928c02e6934bbe7da0d8ec1071bbc936bde493f634bed",
+      "bytes": 241084,
+      "caption": "greedy-dqn, low-asymmetric, seed 100003; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-low-symmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-low-symmetric-100000-ep0.mp4",
+      "sha256": "ebf517709303f31e92977fef22c7430d6cbb3ac5c851ab5042eaee16b6461da5",
+      "bytes": 305071,
+      "caption": "greedy-dqn, low-symmetric, seed 100000; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-moderate-asymmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-moderate-asymmetric-100004-ep0.mp4",
+      "sha256": "b30a9c9d0063c5a69ff1a5d5242cd3d2071f769af61d0b4565af86eef1a97d4c",
+      "bytes": 296218,
+      "caption": "greedy-dqn, moderate-asymmetric, seed 100004; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "videos/greedy-dqn-moderate-symmetric.mp4",
+      "source_file": "project_evidence/videos/trained_dqn/clear-view-demonstration-greedy-dqn-moderate-symmetric-100001-ep0.mp4",
+      "sha256": "16a641d11b7bcb8b555f1c0345cd9bea9bcc6371c4ad75baf9adcfbc85e1c9f8",
+      "bytes": 433792,
+      "caption": "greedy-dqn, moderate-symmetric, seed 100001; silent 25 s clip, four simulation seconds per playback second."
+    },
+    {
+      "file": "diagrams/dqn_architecture.svg",
+      "source_file": "project_evidence/diagrams/dqn_architecture.svg",
+      "sha256": "0b1dd57985b120e07c85233c3998fcb1a7779bfbd5ec2260aaa9fa39db503683",
+      "bytes": 2029,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/emergency_detection.svg",
+      "source_file": "project_evidence/diagrams/emergency_detection.svg",
+      "sha256": "89330e0ff7f68206bfd385a65828b8e447d095383fd80d3ca62a0d0487b56075",
+      "bytes": 2504,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/evaluation.svg",
+      "source_file": "project_evidence/diagrams/evaluation.svg",
+      "sha256": "a16a5c6e4f8140e0d48edf99f22c5c7efc5afe24a4801023465a6e8d14f774f4",
+      "bytes": 2577,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/paired_testing.svg",
+      "source_file": "project_evidence/diagrams/paired_testing.svg",
+      "sha256": "e4b7638cf96feede84cd923a07d74836063ce004e7fab23c54a52fe3d9a70e51",
+      "bytes": 2074,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/replay_target.svg",
+      "source_file": "project_evidence/diagrams/replay_target.svg",
+      "sha256": "3a210dd2057de6936e658a4f634eb529c10628715de626aabcae246a83970c27",
+      "bytes": 2468,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/safe_preemption.svg",
+      "source_file": "project_evidence/diagrams/safe_preemption.svg",
+      "sha256": "7e840df2cfa7058a75cafc202fd2a512213838d19a2ac2315ce2da0548566bed",
+      "bytes": 2553,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/scenario_generation.svg",
+      "source_file": "project_evidence/diagrams/scenario_generation.svg",
+      "sha256": "489d360f09d19f2ddd314798d5c7efada88e686c7fc12ecde74c37382687b832",
+      "bytes": 2093,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/state_action_reward.svg",
+      "source_file": "project_evidence/diagrams/state_action_reward.svg",
+      "sha256": "ccdf169568db1014c74c945e8b165bf6f98e4f350c7a0e1a48de6ff791c2b9f2",
+      "bytes": 2095,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/sumo_traci.svg",
+      "source_file": "project_evidence/diagrams/sumo_traci.svg",
+      "sha256": "2acd4fb49c124f2a1f2c4cbe20dc43967cf0987fb3af72ad7b2a02944a5dc1fb",
+      "bytes": 2491,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "diagrams/system_architecture.svg",
+      "source_file": "project_evidence/diagrams/system_architecture.svg",
+      "sha256": "5a04c44a08b4723eb49ce66cb24e5de36372d0481bd7c9b85f5790c8efd5cd2f",
+      "bytes": 2503,
+      "caption": "Architecture illustration; describes the implementation, not a measured outcome."
+    },
+    {
+      "file": "data/capture-review.csv",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "1e14804402c54b1d91a346efd73aa2ae4ff349652bbfa3ace9771fba1779c837",
+      "bytes": 194148,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/demonstration-configuration.json",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "ea5c85e091b8e40529c78883a34984f4a1a24d83a8021036f29c8bb61206072d",
+      "bytes": 2961,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/demonstration-runs.csv",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "f9ff32c386f2484bb9080fae68d5b73242950667f1493ef647469a1bdcce109a",
+      "bytes": 6560,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/gpu-verification.json",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "0ce330d662066836485fb3daf71baece8f4ca401de0e4a77277166de5cfb528a",
+      "bytes": 877,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/model-selection.json",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "47a4c4e6e2e50e2f6bf38bc52f6794dd1460595d88eb6e2e113d6f76632c92b2",
+      "bytes": 320,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/priority-events.json",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "aa46d3b9bb7064312f890f0bc16c3b4d9aba3c2ecbc6ea53a1d08f1bf026112d",
+      "bytes": 15183,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/training-configuration.json",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "565334ee6c6b339d71227c2af7eb298fd2a16f4bb62baa42c067bf7b8196f8a3",
+      "bytes": 2988,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/training-episodes.csv",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "5badcbf2784a70e279f8efa0a27c390c85a5cefe88eac022c433b5d27581ca29",
+      "bytes": 109583,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "data/training-loss.csv",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "2369184b9607812fdb8302ab028b02ce17906cf56764005d26593a9734e01079",
+      "bytes": 103526,
+      "caption": "Published measurement/provenance source."
+    },
+    {
+      "file": "figures/training-history.png",
+      "source_file": "exported run data or figure generated from CSV",
+      "sha256": "bcae1c909b81bf87399c81cc4bfeeab1adab1d789ecb6f35dfe57c1315e74ce5",
+      "bytes": 280145,
+      "caption": "Completed CPU training and validation history generated from the published CSVs."
+    },
+    {
+      "file": "data/validation.json",
+      "source_file": "recorded test suite and GUI replay checks",
+      "sha256": "ff6f57f1c672ad12e2806d867cb01cb85eed67f1134517dee33769dd6ad14a9f",
+      "bytes": 1007,
+      "caption": "117 passing tests, pinned environment and matched GUI replay evidence."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-26",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.11.18",
+    "tensorflow": "2.16.1",
+    "keras": "3.3.3",
+    "numpy": "1.26.4",
+    "sumo_traci": "1.28.0"
+  },
+  "command": "env -u SUMO_HOME CUDA_VISIBLE_DEVICES='' TF_CPP_MIN_LOG_LEVEL=3 MPLCONFIGDIR=/tmp/traffic-mpl .venv-gpu/bin/python -m pytest -q -ra tests",
+  "tests": {
+    "passed": 117,
+    "skipped": 0,
+    "failed": 0,
+    "dependency_warnings": 14,
+    "elapsed_wall_s": 47.03
+  },
+  "gui_check": "Refreshed all 12 demonstrations after deferring toolbar capture until repaint. Per-run measurements and all 12 MP4 bytes match the reviewed originals.",
+  "media": {
+    "selected_screenshots": 15,
+    "demonstration_videos": 12,
+    "diagrams": 10,
+    "video_codec": "H.264",
+    "video_resolution_pixels": [
+      1920,
+      1080
+    ],
+    "video_duration_s": 25,
+    "audio_tracks": 0
+  },
+  "research_status": "Full held-out research comparison pending; curated videos are demonstrations."
+}

@@ -1,0 +1,18 @@
+{
+  "file": "gallery/screenshots/high-symmetric.png",
+  "purpose": "clear-view-demonstration",
+  "controller": "greedy-dqn",
+  "scenario": "high-symmetric",
+  "seed": 100002,
+  "episode": 0,
+  "time_s": 100,
+  "description": "periodic (SUMO window)",
+  "events": [],
+  "route_sha256": "0216340c7f896017a612eb233a9ea73e99f94f63cbd44847135c48e90dafbeca",
+  "view_half_extent_metres": 30.0,
+  "scheme": "real world",
+  "sumo": "SUMO 1.28.0",
+  "source_file": "project_evidence/screenshots/04_signal_preemption/clear-view-demonstration-greedy-dqn-high-symmetric-100002-ep0-00100s-periodic-window.png",
+  "sha256": "8e90597ce118057f83d4c77ea72519e843496605c96db7e2116229e02dc167aa",
+  "caption": "Frozen DQN, high-symmetric, trigger 100 s. A demonstration snapshot, not a controller performance estimate."
+}
